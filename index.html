@@ -441,11 +441,44 @@
 
     let correctPool = [...CORRECT_VIDEOS];
     let incorrectPool = [...INCORRECT_VIDEOS];
+    let nextCorrectSrc = null;
+    let nextIncorrectSrc = null;
+    const videoBlobUrls = new Map();
+    const videoPreloadInFlight = new Set();
 
     function getRandomVideo(pool, original) {
       if (pool.length === 0) pool.push(...original);
       const idx = Math.floor(Math.random() * pool.length);
       return pool.splice(idx, 1)[0];
+    }
+
+    function preloadVideo(src) {
+      if (!src || videoBlobUrls.has(src) || videoPreloadInFlight.has(src)) return;
+      videoPreloadInFlight.add(src);
+      fetch(src)
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.blob();
+        })
+        .then(blob => {
+          if (videoBlobUrls.size >= 6) {
+            const oldestKey = videoBlobUrls.keys().next().value;
+            URL.revokeObjectURL(videoBlobUrls.get(oldestKey));
+            videoBlobUrls.delete(oldestKey);
+          }
+          videoBlobUrls.set(src, URL.createObjectURL(blob));
+        })
+        .catch(() => {})
+        .finally(() => {
+          videoPreloadInFlight.delete(src);
+        });
+    }
+
+    function prepareNextVideos() {
+      if (!nextCorrectSrc) nextCorrectSrc = getRandomVideo(correctPool, CORRECT_VIDEOS);
+      if (!nextIncorrectSrc) nextIncorrectSrc = getRandomVideo(incorrectPool, INCORRECT_VIDEOS);
+      preloadVideo(nextCorrectSrc);
+      preloadVideo(nextIncorrectSrc);
     }
 
     // -------------------------------------------------------------
@@ -936,6 +969,7 @@
         return;
       }
       updateHeader();
+      prepareNextVideos();
       const q = questionList[currentIndex];
       categoryEl.textContent = q.category;
       promptEl.textContent = q.prompt;
@@ -1053,11 +1087,16 @@
       if (isCorrect) score += 10;
       scoreBadge.textContent = `⭐ ${score} pts`;
 
-      const videoSrc = isCorrect 
-        ? getRandomVideo(correctPool, CORRECT_VIDEOS)
-        : getRandomVideo(incorrectPool, INCORRECT_VIDEOS);
+      let videoSrc;
+      if (isCorrect) {
+        videoSrc = nextCorrectSrc || getRandomVideo(correctPool, CORRECT_VIDEOS);
+        nextCorrectSrc = null;
+      } else {
+        videoSrc = nextIncorrectSrc || getRandomVideo(incorrectPool, INCORRECT_VIDEOS);
+        nextIncorrectSrc = null;
+      }
 
-      feedbackVideo.src = videoSrc;
+      feedbackVideo.src = videoBlobUrls.get(videoSrc) || videoSrc;
       feedbackVideo.muted = isMuted;
       videoModal.style.display = 'flex';
 
