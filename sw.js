@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kids-quiz-v2';
+const CACHE_NAME = 'kids-quiz-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -28,7 +28,35 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   // Do not aggressively cache large video streams through service worker
   if (event.request.url.includes('/correct/') || event.request.url.includes('/incorrect/')) {
-    event.respondWith(fetch(event.request));
+    if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          return caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, networkResponse.clone());
+            return networkResponse;
+          });
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  event.respondWith(fetch(event.request));
+    return;
+  }
+
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          return caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, networkResponse.clone());
+            return networkResponse;
+          });
+        })
+        .catch(() => caches.match('./index.html'))
+    );
     return;
   }
 
