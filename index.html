@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4a0e4e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Kids Super Quiz Adventure</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #2b0844 0%, #4a0e4e 50%, #1a0628 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --primary-color: #ff6f61;
+      --accent-color: #ffd166;
+      --success-color: #06d6a0;
+      --error-color: #ef476f;
+      --text-dark: #2c3e50;
+      --border-radius: clamp(14px, 2.5vw, 24px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive, system-ui, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+    }
+
+    #app-viewport {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: calc(var(--safe-top) + clamp(8px, 1.5vh, 16px)) clamp(12px, 2.5vw, 24px) calc(var(--safe-bottom) + clamp(8px, 1.5vh, 16px));
+      position: relative;
+    }
+
+    /* TOP HEADER & CONTROLS */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      height: clamp(40px, 7vh, 56px);
+      margin-bottom: clamp(6px, 1.2vh, 14px);
+    }
+
+    .badge {
+      background: var(--accent-color);
+      color: #333;
+      padding: clamp(6px, 1vh, 10px) clamp(12px, 2vw, 18px);
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: clamp(0.85rem, 2.2vmin, 1.2rem);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      white-space: nowrap;
+    }
+
+    .progress-container {
+      flex: 1;
+      max-width: 480px;
+      height: clamp(14px, 2.5vh, 22px);
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ffd166, #06d6a0);
+      border-radius: 999px;
+      transition: width 0.4s ease-out;
+    }
+
+    .btn-circle {
+      width: clamp(38px, 6.5vh, 48px);
+      height: clamp(38px, 6.5vh, 48px);
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: clamp(1.1rem, 2.8vmin, 1.5rem);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* STAGE / CARD WRAPPER */
+    main#game-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(12px, 2vh, 24px);
+      position: relative;
+    }
+
+    .category-tag {
+      font-size: clamp(0.75rem, 1.8vmin, 1rem);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .question-prompt {
+      font-size: clamp(1.2rem, 3.6vmin, 2.1rem);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+      color: #2b0844;
+      max-width: 90%;
+    }
+
+    .interactive-zone {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 1.5vh, 16px);
+      margin: clamp(4px, 1vh, 12px) 0;
+    }
+
+    /* OPTIONS GRID (MULTIPLE CHOICE) */
+    .options-grid {
+      display: grid;
+      width: 100%;
+      max-width: 650px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(8px, 1.8vmin, 18px);
+      height: 100%;
+      max-height: 280px;
+    }
+
+    .btn-option {
+      background: #f8f9fa;
+      border: 3px solid #e9ecef;
+      border-radius: clamp(12px, 2vmin, 20px);
+      font-size: clamp(1.05rem, 3.2vmin, 1.6rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(6px, 1.5vmin, 14px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: transform 0.1s, border-color 0.2s, background 0.2s;
+    }
+
+    .btn-option:active {
+      transform: scale(0.97);
+    }
+
+    /* DRAG & DROP ZONE */
+    .drag-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      width: 100%;
+      height: 100%;
+      max-width: 600px;
+    }
+
+    .drop-box {
+      width: 100%;
+      height: clamp(70px, 14vh, 110px);
+      border: 3px dashed var(--primary-color);
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.1rem, 3vmin, 1.7rem);
+      font-weight: bold;
+      color: #666;
+      background: rgba(255, 111, 97, 0.08);
+      transition: background 0.2s;
+    }
+
+    .drop-box.active {
+      background: rgba(255, 111, 97, 0.25);
+    }
+
+    .drop-box.filled {
+      border-style: solid;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .drag-chips-container {
+      display: flex;
+      gap: clamp(8px, 2vmin, 18px);
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .drag-chip {
+      background: var(--accent-color);
+      color: #2b0844;
+      padding: clamp(8px, 1.5vh, 16px) clamp(16px, 3.5vw, 26px);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 3vmin, 1.5rem);
+      cursor: grab;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+    }
+
+    /* PRONUNCIATION / SPEECH RECOGNITION */
+    .speech-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.8vh, 16px);
+    }
+
+    .btn-mic {
+      width: clamp(70px, 12vh, 100px);
+      height: clamp(70px, 12vh, 100px);
+      border-radius: 50%;
+      border: none;
+      background: var(--primary-color);
+      color: white;
+      font-size: clamp(2rem, 5vmin, 3rem);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 111, 97, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-mic.listening {
+      animation: pulse 1s infinite alternate;
+      background: #ef476f;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.12); }
+    }
+
+    /* MODAL OVERLAYS (START SCREEN, VIDEO FEEDBACK, GAME OVER) */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 6, 36, 0.96);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3vw, 36px);
+    }
+
+    .start-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: clamp(18px, 3vh, 32px);
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2vh, 20px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .tier-btn {
+      padding: clamp(12px, 2vh, 20px) 8px;
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tier-btn.active {
+      border-color: var(--primary-color);
+      background: rgba(255, 111, 97, 0.1);
+    }
+
+    .tier-btn h3 {
+      font-size: clamp(1rem, 2.5vmin, 1.3rem);
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .tier-btn p {
+      font-size: clamp(0.75rem, 2vmin, 0.95rem);
+      color: #64748b;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--success-color);
+      color: white;
+      border: none;
+      padding: clamp(12px, 2vh, 18px);
+      border-radius: 999px;
+      font-size: clamp(1.2rem, 3.2vmin, 1.6rem);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(6, 214, 160, 0.4);
+    }
+
+    /* VIDEO FEEDBACK MODAL */
+    #video-modal {
+      display: none;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 200;
+    }
+
+    #feedback-video {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      background: #000;
+    }
+
+    .skip-btn {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 8px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-viewport">
+    <header>
+      <div class="badge" id="score-badge">⭐ 0 pts</div>
+      <div class="progress-container">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <button class="btn-circle" id="mute-btn" title="Toggle Sound">🔊</button>
+    </header>
+
+    <main id="game-card">
+      <div class="category-tag" id="q-category">Topic</div>
+      <div class="question-prompt" id="q-prompt">Ready for Adventure?</div>
+      
+      <div class="interactive-zone" id="interactive-zone">
+        <!-- Injected via JavaScript based on question type -->
+      </div>
+
+      <div style="font-size: clamp(0.75rem, 1.8vmin, 0.95rem); color: #718096;" id="q-counter">Question 1 of 10</div>
+    </main>
+
+    <!-- Start / Tier Modal -->
+    <div class="modal-overlay" id="start-modal">
+      <div class="start-card">
+        <h1 style="font-size: clamp(1.6rem, 4.5vmin, 2.5rem); color: #ff6f61;">🌟 Super Kids Quiz 🌟</h1>
+        <p style="color: #4a5568; font-size: clamp(0.9rem, 2.2vmin, 1.1rem);">Choose your age tier to begin playing:</p>
+        
+        <div class="tier-selector">
+          <div class="tier-btn active" id="tier-junior" onclick="selectTier('junior')">
+            <h3>🐥 Explorers</h3>
+            <p>Ages 4 – 6</p>
+          </div>
+          <div class="tier-btn" id="tier-senior" onclick="selectTier('senior')">
+            <h3>🚀 Champs</h3>
+            <p>Ages 7 – 10</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="startGame()">LET'S PLAY! 🎮</button>
+      </div>
+    </div>
+
+    <!-- Video Feedback Overlay -->
+    <div class="modal-overlay" id="video-modal">
+      <video id="feedback-video" playsinline webkit-playsinline preload="auto"></video>
+      <button class="skip-btn" onclick="dismissVideo()">Skip ▶</button>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------
+    // VIDEO PLAYLISTS (Shuffle without immediate repeats)
+    // -------------------------------------------------------------
+    const CORRECT_VIDEOS = [
+      'correct/correct_1.mp4', 'correct/correct_2.mp4', 'correct/correct_3.mp4',
+      'correct/correct_4.mp4', 'correct/correct_5.mp4', 'correct/correct_6.mp4',
+      'correct/correct_7.mp4', 'correct/correct_8.mp4', 'correct/correct_9.mp4',
+      'correct/correct_10.mp4', 'correct/correct_11.mp4'
+    ];
+
+    const INCORRECT_VIDEOS = [
+      'incorrect/incorrect_1.mp4', 'incorrect/incorrect_2.mp4', 'incorrect/incorrect_3.mp4',
+      'incorrect/incorrect_4.mp4', 'incorrect/incorrect_5.mp4', 'incorrect/incorrect_6.mp4',
+      'incorrect/incorrect_7.mp4', 'incorrect/incorrect_8.mp4', 'incorrect/incorrect_9.mp4',
+      'incorrect/incorrect_10.mp4'
+    ];
+
+    let correctPool = [...CORRECT_VIDEOS];
+    let incorrectPool = [...INCORRECT_VIDEOS];
+
+    function getRandomVideo(pool, original) {
+      if (pool.length === 0) pool.push(...original);
+      const idx = Math.floor(Math.random() * pool.length);
+      return pool.splice(idx, 1)[0];
+    }
+
+    // -------------------------------------------------------------
+    // QUESTION REPOSITORY (Age Tiers & Interaction Types)
+    // -------------------------------------------------------------
+    const QUESTIONS = {
+      junior: [
+        {
+          type: 'mcq',
+          category: 'Animal Sounds',
+          prompt: 'Which animal says "Moo"? 🐮',
+          options: ['Cow', 'Lion', 'Duck', 'Frog'],
+          answer: 'Cow'
+        },
+        {
+          type: 'drag',
+          category: 'Spelling Fun',
+          prompt: 'Spell the word for 🐱:',
+          targetWord: 'CAT',
+          chips: ['T', 'C', 'A']
+        },
+        {
+          type: 'mcq',
+          category: 'Colors & Art',
+          prompt: 'What color do you get by mixing 🔴 and 🟡?',
+          options: ['Orange 🍊', 'Blue 🌊', 'Green 🍏', 'Purple 🍇'],
+          answer: 'Orange 🍊'
+        },
+        {
+          type: 'speech',
+          category: 'Say It Out Loud!',
+          prompt: 'Say the word: "APPLE" 🍎',
+          expected: 'apple'
+        },
+        {
+          type: 'mcq',
+          category: 'Junior Math',
+          prompt: 'Count the stars: ⭐ ⭐ ⭐ + ⭐',
+          options: ['3', '4', '5', '6'],
+          answer: '4'
+        }
+      ],
+      senior: [
+        {
+          type: 'mcq',
+          category: 'Science & Nature',
+          prompt: 'Which planet is known as the Red Planet? 🪐',
+          options: ['Mars', 'Venus', 'Jupiter', 'Saturn'],
+          answer: 'Mars'
+        },
+        {
+          type: 'drag',
+          category: 'Spelling Master',
+          prompt: 'Arrange the letters for 🌍:',
+          targetWord: 'EARTH',
+          chips: ['R', 'E', 'H', 'A', 'T']
+        },
+        {
+          type: 'mcq',
+          category: 'Math Sprint',
+          prompt: 'What is 8 x 7?',
+          options: ['54', '56', '64', '48'],
+          answer: '56'
+        },
+        {
+          type: 'speech',
+          category: 'Pronunciation Champ',
+          prompt: 'Say this word loud and clear: "GALAXY" 🌌',
+          expected: 'galaxy'
+        },
+        {
+          type: 'mcq',
+          category: 'General Knowledge',
+          prompt: 'How many days are there in a Leap Year?',
+          options: ['364', '365', '366', '367'],
+          answer: '366'
+        }
+      ]
+    };
+
+    // -------------------------------------------------------------
+    // GAME STATE
+    // -------------------------------------------------------------
+    let currentTier = 'junior';
+    let questionList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let isMuted = false;
+
+    // Elements
+    const videoModal = document.getElementById('video-modal');
+    const feedbackVideo = document.getElementById('feedback-video');
+    const zone = document.getElementById('interactive-zone');
+    const promptEl = document.getElementById('q-prompt');
+    const categoryEl = document.getElementById('q-category');
+    const counterEl = document.getElementById('q-counter');
+    const progressFill = document.getElementById('progress-fill');
+    const scoreBadge = document.getElementById('score-badge');
+    const muteBtn = document.getElementById('mute-btn');
+
+    // Mute toggle
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      feedbackVideo.muted = isMuted;
+      muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    });
+
+    function selectTier(tier) {
+      currentTier = tier;
+      document.getElementById('tier-junior').classList.toggle('active', tier === 'junior');
+      document.getElementById('tier-senior').classList.toggle('active', tier === 'senior');
+    }
+
+    function startGame() {
+      document.getElementById('start-modal').style.display = 'none';
+      questionList = [...QUESTIONS[currentTier]];
+      currentIndex = 0;
+      score = 0;
+      updateHeader();
+      renderQuestion();
+    }
+
+    function updateHeader() {
+      scoreBadge.textContent = `⭐ ${score} pts`;
+      const pct = (currentIndex / questionList.length) * 100;
+      progressFill.style.width = `${pct}%`;
+      counterEl.textContent = `Question ${currentIndex + 1} of ${questionList.length}`;
+    }
+
+    // -------------------------------------------------------------
+    // QUESTION RENDERERS
+    // -------------------------------------------------------------
+    function renderQuestion() {
+      if (currentIndex >= questionList.length) {
+        showEndScreen();
+        return;
+      }
+      updateHeader();
+      const q = questionList[currentIndex];
+      categoryEl.textContent = q.category;
+      promptEl.textContent = q.prompt;
+      zone.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'btn-option';
+          btn.textContent = opt;
+          btn.onclick = () => handleAnswer(opt === q.answer);
+          grid.appendChild(btn);
+        });
+        zone.appendChild(grid);
+      } 
+      else if (q.type === 'drag') {
+        const stage = document.createElement('div');
+        stage.className = 'drag-stage';
+        
+        let builtWord = '';
+        const dropBox = document.createElement('div');
+        dropBox.className = 'drop-box';
+        dropBox.textContent = 'Tap letters in order...';
+
+        const chipsContainer = document.createElement('div');
+        chipsContainer.className = 'drag-chips-container';
+
+        q.chips.forEach(letter => {
+          const chip = document.createElement('div');
+          chip.className = 'drag-chip';
+          chip.textContent = letter;
+          
+          chip.onclick = () => {
+            builtWord += letter;
+            dropBox.textContent = builtWord;
+            dropBox.classList.add('filled');
+            chip.style.visibility = 'hidden';
+
+            if (builtWord.length === q.targetWord.length) {
+              setTimeout(() => {
+                handleAnswer(builtWord.toUpperCase() === q.targetWord.toUpperCase());
+              }, 400);
+            }
+          };
+          chipsContainer.appendChild(chip);
+        });
+
+        stage.appendChild(dropBox);
+        stage.appendChild(chipsContainer);
+        zone.appendChild(stage);
+      }
+      else if (q.type === 'speech') {
+        const box = document.createElement('div');
+        box.className = 'speech-box';
+
+        const micBtn = document.createElement('button');
+        micBtn.className = 'btn-mic';
+        micBtn.textContent = '🎙️';
+        
+        const statusText = document.createElement('p');
+        statusText.style.fontWeight = 'bold';
+        statusText.textContent = 'Tap mic and speak!';
+
+        micBtn.onclick = () => {
+          startSpeechRecognition(q.expected, micBtn, statusText);
+        };
+
+        box.appendChild(micBtn);
+        box.appendChild(statusText);
+        zone.appendChild(box);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // SPEECH RECOGNITION API
+    // -------------------------------------------------------------
+    function startSpeechRecognition(expectedWord, btn, status) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        status.textContent = 'Speech not supported on this browser. Auto-passing! ✨';
+        setTimeout(() => handleAnswer(true), 1200);
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      btn.classList.add('listening');
+      status.textContent = 'Listening... Speak now!';
+
+      recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript.toLowerCase().trim();
+        status.textContent = `You said: "${spoken}"`;
+        btn.classList.remove('listening');
+        const isCorrect = spoken.includes(expectedWord.toLowerCase());
+        setTimeout(() => handleAnswer(isCorrect), 600);
+      };
+
+      recognition.onerror = () => {
+        btn.classList.remove('listening');
+        status.textContent = 'Did not hear. Tap to try again!';
+      };
+
+      recognition.start();
+    }
+
+    // -------------------------------------------------------------
+    // VIDEO FEEDBACK CONTROLLER
+    // -------------------------------------------------------------
+    function handleAnswer(isCorrect) {
+      if (isCorrect) score += 10;
+      scoreBadge.textContent = `⭐ ${score} pts`;
+
+      const videoSrc = isCorrect 
+        ? getRandomVideo(correctPool, CORRECT_VIDEOS)
+        : getRandomVideo(incorrectPool, INCORRECT_VIDEOS);
+
+      feedbackVideo.src = videoSrc;
+      feedbackVideo.muted = isMuted;
+      videoModal.style.display = 'flex';
+
+      feedbackVideo.play().catch(err => {
+        console.warn('Video playback notice (touch required or file missing):', err);
+      });
+
+      feedbackVideo.onended = dismissVideo;
+    }
+
+    function dismissVideo() {
+      feedbackVideo.pause();
+      feedbackVideo.currentTime = 0;
+      videoModal.style.display = 'none';
+      currentIndex++;
+      renderQuestion();
+    }
+
+    function showEndScreen() {
+      progressFill.style.width = '100%';
+      categoryEl.textContent = 'CHAMPION!';
+      promptEl.textContent = `🎉 Adventure Complete! 🎉`;
+      zone.innerHTML = `
+        <div style="text-align: center;">
+          <h2 style="font-size: clamp(1.8rem, 4vmin, 2.8rem); color: #06d6a0;">Final Score: ${score} / ${questionList.length * 10}</h2>
+          <p style="margin: 12px 0; font-size: 1.2rem;">You are a certified Super Explorer!</p>
+          <button class="btn-primary" onclick="startGame()" style="margin-top: 14px; max-width: 260px;">Play Again 🔄</button>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------
+    // SERVICE WORKER REGISTRATION (PWA)
+    // -------------------------------------------------------------
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('PWA ServiceWorker registered with scope:', reg.scope))
+          .catch(err => console.log('ServiceWorker registration error:', err));
+      });
+    }
+  </script>
+</body>
+</html>
