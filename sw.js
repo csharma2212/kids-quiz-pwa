@@ -1,8 +1,9 @@
-const CACHE_NAME = 'kids-quiz-v4';
+const CACHE_NAME = 'kids-quiz-v5';
 const VIDEO_CACHE = 'kids-quiz-videos-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './questions.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
