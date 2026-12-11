@@ -530,6 +530,92 @@
       font-size: 0.95rem;
       cursor: pointer;
     }
+
+    /* SESSION NAVIGATION CONTROLS */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .btn-nav {
+      border: 2px solid #cbd5e0;
+      background: #f8fafc;
+      color: #2d3748;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: clamp(0.78rem, 1.9vmin, 0.95rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn-nav:active {
+      transform: scale(0.96);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-nav-finish {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+    }
+
+    #pending-modal {
+      display: none;
+      z-index: 150;
+    }
+
+    .pending-card {
+      background: #fff;
+      border-radius: var(--border-radius);
+      padding: clamp(16px, 2.5vh, 26px);
+      width: 100%;
+      max-width: 540px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    .pending-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .pending-item {
+      border: 2px solid #cbd5e0;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #f8fafc;
+      color: #1e293b;
+      text-align: center;
+    }
+
+    .pending-item.incorrect {
+      border-color: #ef476f;
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .pending-item.current {
+      outline: 3px solid #3b82f6;
+    }
   </style>
 </head>
 <body>
@@ -557,8 +643,25 @@
         <!-- Injected via JavaScript based on question type -->
       </div>
 
+      <div class="nav-controls" id="nav-controls" style="display: none;">
+        <button class="btn-nav" id="nav-prev-btn" type="button" onclick="navPrev()">⬅ Prev</button>
+        <button class="btn-nav" id="nav-pending-btn" type="button" onclick="openPendingModal()">📋 Pending</button>
+        <button class="btn-nav" id="nav-next-btn" type="button" onclick="navNext()">Skip / Next ➡</button>
+        <button class="btn-nav btn-nav-finish" id="nav-finish-btn" type="button" onclick="showEndScreen()" style="display: none;">🏁 Finish</button>
+      </div>
+
       <div style="font-size: clamp(0.75rem, 1.8vmin, 0.95rem); color: #718096;" id="q-counter">Question 1 of 10</div>
     </main>
+
+    <!-- Pending (Unattempted / Incorrect) Question Picker -->
+    <div class="modal-overlay" id="pending-modal">
+      <div class="pending-card">
+        <h3 style="color: #2b0844; text-align: center;">Jump to Unattempted or Incorrect Question</h3>
+        <p style="font-size: 0.85rem; color: #64748b; text-align: center;">⚪ Unattempted &nbsp;·&nbsp; ❌ Incorrect (Retry)</p>
+        <div class="pending-grid" id="pending-grid"></div>
+        <button class="btn-primary" type="button" onclick="closePendingModal()" style="padding: 10px; font-size: 1rem;">Close</button>
+      </div>
+    </div>
 
     <!-- Start / Tier Modal -->
     <div class="modal-overlay" id="start-modal">
@@ -752,6 +855,7 @@
 
     let currentTier = 'senior';
     let questionList = [];
+    let questionStatus = [];
     let currentIndex = 0;
     let score = 0;
     let activeBatchNumber = 1;
@@ -768,6 +872,13 @@
     const counterEl = document.getElementById('q-counter');
     const progressFill = document.getElementById('progress-fill');
     const scoreBadge = document.getElementById('score-badge');
+    const navControls = document.getElementById('nav-controls');
+    const navPrevBtn = document.getElementById('nav-prev-btn');
+    const navNextBtn = document.getElementById('nav-next-btn');
+    const navPendingBtn = document.getElementById('nav-pending-btn');
+    const navFinishBtn = document.getElementById('nav-finish-btn');
+    const pendingModal = document.getElementById('pending-modal');
+    const pendingGrid = document.getElementById('pending-grid');
     const muteBtn = document.getElementById('mute-btn');
     const hintRow = document.getElementById('hint-row');
     const hintBtn = document.getElementById('hint-btn');
@@ -830,17 +941,93 @@
       const start = batchIdx * BATCH_SIZE;
       const batchQuestions = QUESTIONS[currentTier].slice(start, start + BATCH_SIZE);
       questionList = shuffleArray([...batchQuestions]);
+      questionStatus = new Array(questionList.length).fill('unattempted');
       currentIndex = 0;
       score = 0;
       updateHeader();
       renderQuestion();
     }
 
+    function isEligibleIndex(idx) {
+      return questionStatus[idx] === 'unattempted' || questionStatus[idx] === 'incorrect';
+    }
+
+    function findAdjacentEligible(fromIdx, step) {
+      const n = questionList.length;
+      for (let k = 1; k < n; k++) {
+        const idx = (fromIdx + step * k + n) % n;
+        if (isEligibleIndex(idx)) return idx;
+      }
+      return -1;
+    }
+
+    function findNextAfterAnswer(fromIdx) {
+      const n = questionList.length;
+      for (let k = 1; k <= n; k++) {
+        const idx = (fromIdx + k) % n;
+        if (questionStatus[idx] === 'unattempted') return idx;
+      }
+      for (let k = 1; k <= n; k++) {
+        const idx = (fromIdx + k) % n;
+        if (questionStatus[idx] === 'incorrect') return idx;
+      }
+      return -1;
+    }
+
+    function navPrev() {
+      const target = findAdjacentEligible(currentIndex, -1);
+      if (target !== -1) {
+        currentIndex = target;
+        renderQuestion();
+      }
+    }
+
+    function navNext() {
+      const target = findAdjacentEligible(currentIndex, 1);
+      if (target !== -1) {
+        currentIndex = target;
+        renderQuestion();
+      }
+    }
+
+    function openPendingModal() {
+      pendingGrid.innerHTML = '';
+      questionStatus.forEach((st, idx) => {
+        if (st === 'correct') return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pending-item' + (st === 'incorrect' ? ' incorrect' : '') + (idx === currentIndex ? ' current' : '');
+        btn.textContent = (st === 'incorrect' ? '❌ ' : '⚪ ') + (idx + 1);
+        btn.onclick = () => {
+          closePendingModal();
+          currentIndex = idx;
+          renderQuestion();
+        };
+        pendingGrid.appendChild(btn);
+      });
+      pendingModal.style.display = 'flex';
+    }
+
+    function closePendingModal() {
+      pendingModal.style.display = 'none';
+    }
+
     function updateHeader() {
       scoreBadge.textContent = `⭐ ${score} pts`;
-      const pct = (currentIndex / questionList.length) * 100;
+      const solvedCount = questionStatus.filter(s => s === 'correct').length;
+      const unattemptedCount = questionStatus.filter(s => s === 'unattempted').length;
+      const eligibleCount = questionStatus.filter(s => s !== 'correct').length;
+      const pct = questionList.length ? (solvedCount / questionList.length) * 100 : 0;
       progressFill.style.width = `${pct}%`;
-      counterEl.textContent = `Batch ${activeBatchNumber}/${TOTAL_BATCHES} · Question ${currentIndex + 1} of ${questionList.length}`;
+
+      const statusTag = questionStatus[currentIndex] === 'incorrect' ? ' · 🔄 Try Again' : '';
+      counterEl.textContent = `Batch ${activeBatchNumber}/${TOTAL_BATCHES} · Q ${currentIndex + 1}/${questionList.length}${statusTag} · Solved ${solvedCount}/${questionList.length}`;
+
+      navControls.style.display = 'flex';
+      navPrevBtn.disabled = eligibleCount <= 1;
+      navNextBtn.disabled = eligibleCount <= 1;
+      navPendingBtn.textContent = `📋 Pending (${eligibleCount})`;
+      navFinishBtn.style.display = unattemptedCount === 0 && eligibleCount > 0 ? 'inline-block' : 'none';
     }
 
     // -------------------------------------------------------------
@@ -1115,7 +1302,10 @@
     // VIDEO FEEDBACK CONTROLLER
     // -------------------------------------------------------------
     function handleAnswer(isCorrect) {
-      if (isCorrect) score += 10;
+      if (isCorrect && questionStatus[currentIndex] !== 'correct') {
+        score += 10;
+      }
+      questionStatus[currentIndex] = isCorrect ? 'correct' : 'incorrect';
       scoreBadge.textContent = `⭐ ${score} pts`;
 
       let videoSrc;
@@ -1128,8 +1318,7 @@
       }
 
       if (!videoSrc) {
-        currentIndex++;
-        renderQuestion();
+        advanceAfterAnswer();
         return;
       }
 
@@ -1144,12 +1333,21 @@
       feedbackVideo.onended = dismissVideo;
     }
 
+    function advanceAfterAnswer() {
+      const nextIdx = findNextAfterAnswer(currentIndex);
+      if (nextIdx === -1) {
+        showEndScreen();
+      } else {
+        currentIndex = nextIdx;
+        renderQuestion();
+      }
+    }
+
     function dismissVideo() {
       feedbackVideo.pause();
       feedbackVideo.currentTime = 0;
       videoModal.style.display = 'none';
-      currentIndex++;
-      renderQuestion();
+      advanceAfterAnswer();
     }
 
     function returnToStart() {
@@ -1164,6 +1362,7 @@
       progressFill.style.width = '100%';
       typeEl.style.display = 'none';
       hintRow.style.display = 'none';
+      navControls.style.display = 'none';
       promptEl.style.display = '';
       categoryEl.textContent = 'CHAMPION!';
       promptEl.textContent = `🎉 Adventure Complete! 🎉`;
