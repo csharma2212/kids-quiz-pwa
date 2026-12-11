@@ -2,5735 +2,6428 @@
 const QUESTIONS = {
   junior: [
   {
-    "type": "mcq",
-    "category": "Animal Sounds",
-    "prompt": "Which animal says \"Moo\"? 🐮",
-    "options": [
-      "Cow",
-      "Lion",
-      "Duck",
-      "Frog"
-    ],
-    "answer": "Cow"
-  },
-  {
     "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐱:",
-    "targetWord": "CAT",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🪐:",
+    "targetWord": "PLANET",
     "chips": [
+      "A",
+      "N",
+      "E",
       "T",
-      "C",
-      "A"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Colors & Art",
-    "prompt": "What color do you get by mixing 🔴 and 🟡?",
-    "options": [
-      "Orange 🍊",
-      "Blue 🌊",
-      "Green 🍏",
-      "Purple 🍇"
+      "P",
+      "L"
     ],
-    "answer": "Orange 🍊"
+    "hint": "Starts with \"P\", ends with \"T\", and has 6 letters."
   },
   {
     "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"APPLE\" 🍎",
-    "expected": "apple"
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"ALGORITHM\" 🤖",
+    "expected": "algorithm",
+    "hint": "Break it into syllables and say \"algorithm\" clearly into the mic."
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Count the stars: ⭐ ⭐ ⭐ + ⭐",
+    "category": "Science & Nature",
+    "prompt": "Which gas do plants absorb from the air for photosynthesis? 🌱",
     "options": [
-      "3",
-      "4",
+      "Oxygen",
+      "Carbon Dioxide",
+      "Nitrogen",
+      "Helium"
+    ],
+    "answer": "Carbon Dioxide",
+    "hint": "Animals breathe it out, and plants take it in to make food."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "What does \"CPU\" stand for? 💻",
+    "options": [
+      "Central Processing Unit",
+      "Computer Power Unit",
+      "Core Print Utility",
+      "Central Program User"
+    ],
+    "answer": "Central Processing Unit",
+    "hint": "It is the \"brain\" that processes instructions in the center of a computer."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "Which three colors are traditional primary colors in painting? 🎨",
+    "options": [
+      "Red, Yellow, Blue",
+      "Green, Orange, Purple",
+      "Black, White, Gray",
+      "Pink, Brown, Gold"
+    ],
+    "answer": "Red, Yellow, Blue",
+    "hint": "You cannot make these three by mixing other paint colors."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "How many continents are there on Earth? 🌍",
+    "options": [
       "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7",
+    "hint": "Asia, Africa, Europe, North America, South America, Australia, Antarctica."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 4?",
+    "options": [
+      "24",
+      "18",
+      "20",
+      "22"
+    ],
+    "answer": "24",
+    "hint": "Break 6 into parts or add 6 to itself 4 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌌:",
+    "targetWord": "GALAXY",
+    "chips": [
+      "L",
+      "A",
+      "X",
+      "Y",
+      "G",
+      "A"
+    ],
+    "hint": "Starts with \"G\", ends with \"Y\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"TRIANGLE\" 🔺",
+    "expected": "triangle",
+    "hint": "Break it into syllables and say \"triangle\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which planet is closest to the Sun? ☀️",
+    "options": [
+      "Venus",
+      "Mercury",
+      "Mars",
+      "Earth"
+    ],
+    "answer": "Mercury",
+    "hint": "It is the very first planet in our solar system."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "How many bits make 1 byte? 💾",
+    "options": [
+      "4",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": "8",
+    "hint": "It is a single-digit even number greater than 6."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "Which group contains only \"cool colors\"? ❄️",
+    "options": [
+      "Red, Orange, Yellow",
+      "Blue, Green, Purple",
+      "Brown, Gold, Red",
+      "Pink, Orange, Peach"
+    ],
+    "answer": "Blue, Green, Purple",
+    "hint": "Think of water, grass, and twilight!"
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Which is the largest ocean on Earth? 🌊",
+    "options": [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Arctic Ocean"
+    ],
+    "answer": "Pacific Ocean",
+    "hint": "It lies between Asia/Australia and the Americas."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 5?",
+    "options": [
+      "26",
+      "28",
+      "30",
+      "24"
+    ],
+    "answer": "30",
+    "hint": "Break 6 into parts or add 6 to itself 5 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 📐:",
+    "targetWord": "ANGLE",
+    "chips": [
+      "G",
+      "L",
+      "E",
+      "A",
+      "N"
+    ],
+    "hint": "Starts with \"A\", ends with \"E\", and has 5 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"GRAVITY\" 🍎",
+    "expected": "gravity",
+    "hint": "Break it into syllables and say \"gravity\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which planet is known as the Red Planet? 🪐",
+    "options": [
+      "Mars",
+      "Jupiter",
+      "Saturn",
+      "Venus"
+    ],
+    "answer": "Mars",
+    "hint": "Its iron-rich dust gives it a reddish color."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "Which number system uses only 0s and 1s?",
+    "options": [
+      "Decimal",
+      "Binary",
+      "Octal",
+      "Roman"
+    ],
+    "answer": "Binary",
+    "hint": "\"Bi\" means two—just two digits!"
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "In perspective drawing, where do parallel lines appear to meet?",
+    "options": [
+      "Vanishing point",
+      "Color wheel",
+      "Center grid",
+      "Shadow line"
+    ],
+    "answer": "Vanishing point",
+    "hint": "Lines look like they \"vanish\" into this distant spot."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Which is the largest continent by area? 🗺️",
+    "options": [
+      "Africa",
+      "Asia",
+      "Europe",
+      "South America"
+    ],
+    "answer": "Asia",
+    "hint": "India, China, and Japan are all in this continent."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 6?",
+    "options": [
+      "36",
+      "30",
+      "32",
+      "34"
+    ],
+    "answer": "36",
+    "hint": "Break 6 into parts or add 6 to itself 6 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for ⭕:",
+    "targetWord": "CIRCLE",
+    "chips": [
+      "R",
+      "C",
+      "L",
+      "E",
+      "C",
+      "I"
+    ],
+    "hint": "Starts with \"C\", ends with \"E\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"TELESCOPE\" 🔭",
+    "expected": "telescope",
+    "hint": "Break it into syllables and say \"telescope\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "What is the largest planet in our solar system? 🪐",
+    "options": [
+      "Saturn",
+      "Jupiter",
+      "Neptune",
+      "Uranus"
+    ],
+    "answer": "Jupiter",
+    "hint": "It is famous for its Great Red Spot."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "What does \"WWW\" stand for in web addresses? 🌐",
+    "options": [
+      "World Wide Web",
+      "Web Window World",
+      "Wide Wireless Wave",
+      "World Web Wire"
+    ],
+    "answer": "World Wide Web",
+    "hint": "It connects web pages all around the world."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "In shading, what does adding white to a color create?",
+    "options": [
+      "A tint",
+      "A shade",
+      "A contrast",
+      "A outline"
+    ],
+    "answer": "A tint",
+    "hint": "Adding black makes a shade; adding white makes a lighter ____."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "How many days are there in a Leap Year? 📅",
+    "options": [
+      "364",
+      "365",
+      "366",
+      "367"
+    ],
+    "answer": "366",
+    "hint": "February gets an extra day (29 days)!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 7?",
+    "options": [
+      "38",
+      "40",
+      "42",
+      "36"
+    ],
+    "answer": "42",
+    "hint": "Break 6 into parts or add 6 to itself 7 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for ✏️:",
+    "targetWord": "PENCIL",
+    "chips": [
+      "N",
+      "C",
+      "I",
+      "L",
+      "P",
+      "E"
+    ],
+    "hint": "Starts with \"P\", ends with \"L\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"KEYBOARD\" ⌨️",
+    "expected": "keyboard",
+    "hint": "Break it into syllables and say \"keyboard\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "What process turns liquid water into water vapor? 💧",
+    "options": [
+      "Condensation",
+      "Evaporation",
+      "Freezing",
+      "Melting"
+    ],
+    "answer": "Evaporation",
+    "hint": "Heat from the Sun makes water rise into the air as vapor."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "What does \"HTML\" stand for?",
+    "options": [
+      "HyperText Markup Language",
+      "High Tech Machine Logic",
+      "Home Tool Markup List",
+      "Hyperlink Text Media Loop"
+    ],
+    "answer": "HyperText Markup Language",
+    "hint": "It is the markup language used to build web pages."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "In shading, what does adding black to a color create?",
+    "options": [
+      "A tint",
+      "A shade",
+      "A pastel",
+      "A highlight"
+    ],
+    "answer": "A shade",
+    "hint": "Adding white makes a tint; adding black makes a darker ____."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Which is the longest river in the world (or Africa)? 🏞️",
+    "options": [
+      "Amazon",
+      "Nile",
+      "Ganga",
+      "Thames"
+    ],
+    "answer": "Nile",
+    "hint": "It flows northward through Egypt."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 8?",
+    "options": [
+      "48",
+      "42",
+      "44",
+      "46"
+    ],
+    "answer": "48",
+    "hint": "Break 6 into parts or add 6 to itself 8 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 💻:",
+    "targetWord": "CODING",
+    "chips": [
+      "D",
+      "I",
+      "N",
+      "G",
+      "C",
+      "O"
+    ],
+    "hint": "Starts with \"C\", ends with \"G\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"PERIMETER\" 📐",
+    "expected": "perimeter",
+    "hint": "Break it into syllables and say \"perimeter\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "At what temperature does pure water freeze in Celsius? ❄️",
+    "options": [
+      "0°C",
+      "10°C",
+      "50°C",
+      "100°C"
+    ],
+    "answer": "0°C",
+    "hint": "It is the starting point of the Celsius scale."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "What does \"URL\" stand for? 🔗",
+    "options": [
+      "Uniform Resource Locator",
+      "Universal Radio Link",
+      "User Ready Login",
+      "Unified Routing Line"
+    ],
+    "answer": "Uniform Resource Locator",
+    "hint": "It is the unique web address that locates a resource online."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "What is a drawing of mountains, rivers, or nature called? 🏞️",
+    "options": [
+      "Portrait",
+      "Landscape",
+      "Still Life",
+      "Caricature"
+    ],
+    "answer": "Landscape",
+    "hint": "Think of \"land\" and scenery!"
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Which country is famous for the Taj Mahal? 🕌",
+    "options": [
+      "Egypt",
+      "India",
+      "France",
+      "Japan"
+    ],
+    "answer": "India",
+    "hint": "It is located in Agra!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 9?",
+    "options": [
+      "50",
+      "52",
+      "54",
+      "48"
+    ],
+    "answer": "54",
+    "hint": "Break 6 into parts or add 6 to itself 9 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🖥️:",
+    "targetWord": "SCREEN",
+    "chips": [
+      "R",
+      "E",
+      "E",
+      "N",
+      "S",
+      "C"
+    ],
+    "hint": "Starts with \"S\", ends with \"N\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"CHLOROPHYLL\" 🌱",
+    "expected": "chlorophyll",
+    "hint": "Break it into syllables and say \"chlorophyll\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "At what temperature does pure water boil in Celsius? ♨️",
+    "options": [
+      "50°C",
+      "80°C",
+      "100°C",
+      "120°C"
+    ],
+    "answer": "100°C",
+    "hint": "It is a round three-digit number on the Celsius scale."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "Which memory is temporary and clears when the computer turns off?",
+    "options": [
+      "SSD",
+      "RAM",
+      "Hard Disk",
+      "USB Drive"
+    ],
+    "answer": "RAM",
+    "hint": "Random Access Memory holds active apps only while powered on."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "What is a drawing or painting of a person’s face called? 🖼️",
+    "options": [
+      "Landscape",
+      "Portrait",
+      "Abstract",
+      "Mosaic"
+    ],
+    "answer": "Portrait",
+    "hint": "People pose for this kind of picture."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Which country is home to the Eiffel Tower? 🗼",
+    "options": [
+      "Italy",
+      "France",
+      "Spain",
+      "Germany"
+    ],
+    "answer": "France",
+    "hint": "It stands in the city of Paris."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 10?",
+    "options": [
+      "60",
+      "54",
+      "56",
+      "58"
+    ],
+    "answer": "60",
+    "hint": "Break 6 into parts or add 6 to itself 10 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌲:",
+    "targetWord": "FOREST",
+    "chips": [
+      "R",
+      "E",
+      "S",
+      "T",
+      "F",
+      "O"
+    ],
+    "hint": "Starts with \"F\", ends with \"T\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"CONTINENT\" 🌍",
+    "expected": "continent",
+    "hint": "Break it into syllables and say \"continent\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which organ pumps blood throughout the human body? ❤️",
+    "options": [
+      "Lungs",
+      "Heart",
+      "Stomach",
+      "Brain"
+    ],
+    "answer": "Heart",
+    "hint": "You can feel it beating on the left side of your chest."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "Which shortcut copies selected text on Windows? 📋",
+    "options": [
+      "Ctrl + V",
+      "Ctrl + C",
+      "Ctrl + X",
+      "Ctrl + Z"
+    ],
+    "answer": "Ctrl + C",
+    "hint": "\"C\" stands for Copy!"
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "What is a drawing of everyday non-moving objects like fruit in a bowl?",
+    "options": [
+      "Still Life",
+      "Portrait",
+      "Landscape",
+      "Cartoon"
+    ],
+    "answer": "Still Life",
+    "hint": "The objects stay \"still\"!"
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "How many minutes are in 2.5 hours? ⏱️",
+    "options": [
+      "120",
+      "135",
+      "150",
+      "165"
+    ],
+    "answer": "150",
+    "hint": "60 + 60 + 30 minutes!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 11?",
+    "options": [
+      "62",
+      "64",
+      "66",
+      "60"
+    ],
+    "answer": "66",
+    "hint": "Break 6 into parts or add 6 to itself 11 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🏜️:",
+    "targetWord": "DESERT",
+    "chips": [
+      "S",
+      "E",
+      "R",
+      "T",
+      "D",
+      "E"
+    ],
+    "hint": "Starts with \"D\", ends with \"T\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"ELECTRICITY\" ⚡",
+    "expected": "electricity",
+    "hint": "Break it into syllables and say \"electricity\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which organ helps humans breathe in oxygen? 🫁",
+    "options": [
+      "Liver",
+      "Lungs",
+      "Kidneys",
+      "Heart"
+    ],
+    "answer": "Lungs",
+    "hint": "They expand inside your chest when you inhale."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "Which shortcut pastes copied text on Windows?",
+    "options": [
+      "Ctrl + P",
+      "Ctrl + V",
+      "Ctrl + C",
+      "Ctrl + A"
+    ],
+    "answer": "Ctrl + V",
+    "hint": "It sits right next to C on the keyboard."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "Which tool is used to draw a perfect circle? ⭕",
+    "options": [
+      "Compass",
+      "Protractor",
+      "Ruler",
+      "Easel"
+    ],
+    "answer": "Compass",
+    "hint": "It has a sharp point and a pencil arm that spins around."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "How many degrees are in a right angle? 📐",
+    "options": [
+      "45°",
+      "90°",
+      "180°",
+      "360°"
+    ],
+    "answer": "90°",
+    "hint": "It is the corner of a square or rectangle."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 6 × 12?",
+    "options": [
+      "72",
+      "66",
+      "68",
+      "70"
+    ],
+    "answer": "72",
+    "hint": "Break 6 into parts or add 6 to itself 12 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🏞️:",
+    "targetWord": "RIVER",
+    "chips": [
+      "V",
+      "E",
+      "R",
+      "R",
+      "I"
+    ],
+    "hint": "Starts with \"R\", ends with \"R\", and has 5 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"VOCABULARY\" 📖",
+    "expected": "vocabulary",
+    "hint": "Break it into syllables and say \"vocabulary\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "How many bones are in an adult human body? 🦴",
+    "options": [
+      "106",
+      "206",
+      "306",
+      "406"
+    ],
+    "answer": "206",
+    "hint": "It is just over two hundred."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "Which shortcut undoes your last action on Windows? ↩️",
+    "options": [
+      "Ctrl + Z",
+      "Ctrl + S",
+      "Ctrl + P",
+      "Ctrl + F"
+    ],
+    "answer": "Ctrl + Z",
+    "hint": "It uses the last letter of the alphabet."
+  },
+  {
+    "type": "mcq",
+    "category": "Drawing & Art",
+    "prompt": "What wooden stand holds a canvas while an artist paints? 🎨",
+    "options": [
+      "Easel",
+      "Palette",
+      "Tripod",
+      "Frame"
+    ],
+    "answer": "Easel",
+    "hint": "Artists stand in front of it in a studio."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "What is the sum of the three angles inside any triangle? 🔺",
+    "options": [
+      "90°",
+      "180°",
+      "270°",
+      "360°"
+    ],
+    "answer": "180°",
+    "hint": "It equals two right angles (90° + 90°)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 4?",
+    "options": [
+      "28",
+      "22",
+      "24",
+      "26"
+    ],
+    "answer": "28",
+    "hint": "Break 7 into parts or add 7 to itself 4 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌊:",
+    "targetWord": "OCEAN",
+    "chips": [
+      "E",
+      "A",
+      "N",
+      "O",
+      "C"
+    ],
+    "hint": "Starts with \"O\", ends with \"N\", and has 5 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"VOLCANO\" 🌋",
+    "expected": "volcano",
+    "hint": "Break it into syllables and say \"volcano\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which vitamin do we mainly get from morning sunlight? ☀️",
+    "options": [
+      "Vitamin A",
+      "Vitamin C",
+      "Vitamin D",
+      "Vitamin K"
+    ],
+    "answer": "Vitamin D",
+    "hint": "It helps keep our bones strong!"
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "What is an error or flaw in a computer program called? 🐛",
+    "options": [
+      "A pixel",
+      "A bug",
+      "A router",
+      "A cache"
+    ],
+    "answer": "A bug",
+    "hint": "Programmers \"debug\" code to fix it!"
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Which is the only even prime number?",
+    "options": [
+      "0",
+      "2",
+      "4",
       "6"
     ],
-    "answer": "4"
+    "answer": "2",
+    "hint": "Every other even number can be divided by 2!"
   },
   {
     "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What color do you get by mixing 🔵 and 🟡?",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 5?",
     "options": [
-      "Green 🍏",
-      "Orange 🍊",
-      "Purple 🍇",
-      "Pink 🌸"
+      "33",
+      "35",
+      "29",
+      "31"
     ],
-    "answer": "Green 🍏"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which part of a computer shows pictures and words? 🖥️",
-    "options": [
-      "Monitor",
-      "Mouse",
-      "Keyboard",
-      "Speaker"
-    ],
-    "answer": "Monitor"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal says \"Quack\"? 🦆",
-    "options": [
-      "Cat",
-      "Duck",
-      "Sheep",
-      "Horse"
-    ],
-    "answer": "Duck"
+    "answer": "35",
+    "hint": "Break 7 into parts or add 7 to itself 5 times."
   },
   {
     "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐶:",
-    "targetWord": "DOG",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🏝️:",
+    "targetWord": "ISLAND",
     "chips": [
-      "O",
-      "G",
-      "D"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"STAR\" ⭐",
-    "expected": "star"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 1?",
-    "options": [
-      "3",
-      "4",
-      "2",
-      "1"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What color do you get by mixing 🔴 and 🔵?",
-    "options": [
-      "Green 🍏",
-      "Brown 🟤",
-      "Purple 🍇",
-      "Yellow 🍋"
-    ],
-    "answer": "Purple 🍇"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which device do you click to move the pointer on screen? 🖱️",
-    "options": [
-      "Printer",
-      "Mouse",
-      "Camera",
-      "Microphone"
-    ],
-    "answer": "Mouse"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal says \"Roar\"? 🦁",
-    "options": [
-      "Lion",
-      "Rabbit",
-      "Cow",
-      "Duck"
-    ],
-    "answer": "Lion"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ☀️:",
-    "targetWord": "SUN",
-    "chips": [
-      "U",
+      "L",
+      "A",
       "N",
-      "S"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"MOUSE\" 🖱️",
-    "expected": "mouse"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 2?",
-    "options": [
-      "4",
-      "3",
-      "1",
-      "2"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which tool do you use to paint on paper? 🎨",
-    "options": [
-      "Brush 🖌️",
-      "Spoon 🥄",
-      "Hammer 🔨",
-      "Key 🔑"
-    ],
-    "answer": "Brush 🖌️"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What do you press to type letters on a computer? ⌨️",
-    "options": [
-      "Mouse",
-      "Screen",
-      "Keyboard",
-      "Charger"
-    ],
-    "answer": "Keyboard"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal says \"Meow\"? 🐱",
-    "options": [
-      "Dog",
-      "Cat",
-      "Cow",
-      "Pig"
-    ],
-    "answer": "Cat"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🚌:",
-    "targetWord": "BUS",
-    "chips": [
-      "U",
-      "S",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"HAPPY\" 😊",
-    "expected": "happy"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 3?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What do you use to erase a pencil drawing? ✏️",
-    "options": [
-      "Ruler",
-      "Eraser",
-      "Scissors",
-      "Glue"
-    ],
-    "answer": "Eraser"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which button helps you hear sound from a tablet or PC? 🔊",
-    "options": [
-      "Speaker",
-      "Mouse",
-      "Keyboard",
-      "Webcam"
-    ],
-    "answer": "Speaker"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal says \"Woof\"? 🐶",
-    "options": [
-      "Dog",
-      "Duck",
-      "Frog",
-      "Owl"
-    ],
-    "answer": "Dog"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐟:",
-    "targetWord": "FISH",
-    "chips": [
-      "I",
-      "S",
-      "H",
-      "F"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"SUN\" ☀️",
-    "expected": "sun"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 4?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍌?",
-    "options": [
-      "Blue",
-      "Yellow",
-      "Purple",
-      "Black"
-    ],
-    "answer": "Yellow"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which one is a small computer you can carry in a backpack? 💻",
-    "options": [
-      "Fridge",
-      "Laptop",
-      "Toaster",
-      "Lamp"
-    ],
-    "answer": "Laptop"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal says \"Baa\"? 🐑",
-    "options": [
-      "Sheep",
-      "Lion",
-      "Fish",
-      "Bear"
-    ],
-    "answer": "Sheep"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ✏️:",
-    "targetWord": "DRAW",
-    "chips": [
-      "R",
-      "A",
-      "W",
-      "D"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"COLOR\" 🎨",
-    "expected": "color"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 5?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍅?",
-    "options": [
-      "Red",
-      "Blue",
-      "Green",
-      "White"
-    ],
-    "answer": "Red"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What do you use to print a drawing on paper? 🖨️",
-    "options": [
-      "Printer",
-      "Mouse",
-      "Speaker",
-      "Monitor"
-    ],
-    "answer": "Printer"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal says \"Oink\"? 🐷",
-    "options": [
-      "Pig",
-      "Cat",
-      "Bird",
-      "Fox"
-    ],
-    "answer": "Pig"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐝:",
-    "targetWord": "BEE",
-    "chips": [
-      "E",
-      "E",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"SMILE\" 😄",
-    "expected": "smile"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 6?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🥬?",
-    "options": [
-      "Orange",
-      "Pink",
-      "Green",
-      "Brown"
-    ],
-    "answer": "Green"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which button turns a computer ON or OFF? ⏻",
-    "options": [
-      "Spacebar",
-      "Power button",
-      "Enter key",
-      "Mouse wheel"
-    ],
-    "answer": "Power button"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal hops and says \"Ribbit\"? 🐸",
-    "options": [
-      "Frog",
-      "Cow",
-      "Bee",
-      "Ant"
-    ],
-    "answer": "Frog"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🎩:",
-    "targetWord": "HAT",
-    "chips": [
-      "A",
-      "T",
-      "H"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"WATER\" 💧",
-    "expected": "water"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 7?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍊?",
-    "options": [
-      "Orange",
-      "Black",
-      "Blue",
-      "Gray"
-    ],
-    "answer": "Orange"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which long key makes a space between words when typing? ⌨️",
-    "options": [
-      "Spacebar",
-      "Shift",
-      "Esc",
-      "Tab"
-    ],
-    "answer": "Spacebar"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal has a very long neck? 🦒",
-    "options": [
-      "Giraffe",
-      "Mouse",
-      "Duck",
-      "Pig"
-    ],
-    "answer": "Giraffe"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐸:",
-    "targetWord": "FROG",
-    "chips": [
-      "R",
-      "O",
-      "G",
-      "F"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"TIGER\" 🐯",
-    "expected": "tiger"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 8?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍇?",
-    "options": [
-      "Yellow",
-      "Purple",
-      "White",
-      "Red"
-    ],
-    "answer": "Purple"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What do you tap on a tablet screen to open a game? 📱",
-    "options": [
-      "An icon",
-      "A cable",
-      "A plug",
-      "A fan"
-    ],
-    "answer": "An icon"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which animal has a long trunk? 🐘",
-    "options": [
-      "Elephant",
-      "Cat",
-      "Owl",
-      "Fox"
-    ],
-    "answer": "Elephant"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🌙:",
-    "targetWord": "MOON",
-    "chips": [
-      "O",
-      "O",
-      "N",
-      "M"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"GREEN\" 🍏",
-    "expected": "green"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 9?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches ☁️?",
-    "options": [
-      "Black",
-      "Brown",
-      "White",
-      "Green"
-    ],
-    "answer": "White"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which part lets a computer take your photo? 📷",
-    "options": [
-      "Camera",
-      "Speaker",
-      "Mouse",
-      "Keyboard"
-    ],
-    "answer": "Camera"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which insect makes sweet honey? 🐝",
-    "options": [
-      "Honeybee",
-      "Ant",
-      "Spider",
-      "Beetle"
-    ],
-    "answer": "Honeybee"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 📘:",
-    "targetWord": "BOOK",
-    "chips": [
-      "O",
-      "O",
-      "K",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BLUE\" 🌊",
-    "expected": "blue"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 10?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🌊?",
-    "options": [
-      "Red",
-      "Blue",
-      "Yellow",
-      "Orange"
-    ],
-    "answer": "Blue"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which device helps you listen privately to music? 🎧",
-    "options": [
-      "Headphones",
-      "Printer",
-      "Keyboard",
-      "Mouse"
-    ],
-    "answer": "Headphones"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "What falls from clouds when it rains? 🌧️",
-    "options": [
-      "Sand",
-      "Water",
-      "Leaves",
-      "Rocks"
-    ],
-    "answer": "Water"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ⭐:",
-    "targetWord": "STAR",
-    "chips": [
-      "T",
-      "A",
-      "R",
-      "S"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"PENCIL\" ✏️",
-    "expected": "pencil"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 11?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍫?",
-    "options": [
-      "Pink",
-      "Brown",
-      "Blue",
-      "Yellow"
-    ],
-    "answer": "Brown"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What do we call a tiny picture on a screen that opens an app?",
-    "options": [
-      "An icon",
-      "A brick",
-      "A spoon",
-      "A leaf"
-    ],
-    "answer": "An icon"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "What gives us light and warmth during the day? ☀️",
-    "options": [
-      "The Moon",
-      "The Sun",
-      "A Cloud",
-      "A Starfish"
-    ],
-    "answer": "The Sun"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🎂:",
-    "targetWord": "CAKE",
-    "chips": [
-      "A",
-      "K",
-      "E",
-      "C"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"SCHOOL\" 🏫",
-    "expected": "school"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 12?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🌸?",
-    "options": [
-      "Pink",
-      "Black",
-      "Green",
-      "Brown"
-    ],
-    "answer": "Pink"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which computer part is used to type numbers 1, 2, 3?",
-    "options": [
-      "Keyboard",
-      "Speaker",
-      "Webcam",
-      "Fan"
-    ],
-    "answer": "Keyboard"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "What shines in the sky at night? 🌙",
-    "options": [
-      "The Moon",
-      "A Bus",
-      "A Tree",
-      "A Boat"
-    ],
-    "answer": "The Moon"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🌳:",
-    "targetWord": "TREE",
-    "chips": [
-      "R",
-      "E",
-      "E",
-      "T"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"FLOWER\" 🌸",
-    "expected": "flower"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 13?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🖤?",
-    "options": [
-      "White",
-      "Yellow",
-      "Black",
-      "Orange"
-    ],
-    "answer": "Black"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What do you plug in to charge a tablet battery? 🔋",
-    "options": [
-      "Charger",
-      "Eraser",
-      "Ruler",
-      "Brush"
-    ],
-    "answer": "Charger"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which season is very cold with snow? ❄️",
-    "options": [
-      "Summer",
-      "Winter",
-      "Spring",
-      "Monsoon"
-    ],
-    "answer": "Winter"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐦:",
-    "targetWord": "BIRD",
-    "chips": [
-      "I",
-      "R",
       "D",
-      "B"
-    ]
+      "I",
+      "S"
+    ],
+    "hint": "Starts with \"I\", ends with \"D\", and has 6 letters."
   },
   {
     "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"FRIEND\" 🤝",
-    "expected": "friend"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 14?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🥕?",
-    "options": [
-      "Purple",
-      "Orange",
-      "Blue",
-      "White"
-    ],
-    "answer": "Orange"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which arrow on the screen moves when you move the mouse?",
-    "options": [
-      "Pointer",
-      "Pencil",
-      "Book",
-      "Bell"
-    ],
-    "answer": "Pointer"
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"UNIVERSE\" 🌌",
+    "expected": "universe",
+    "hint": "Break it into syllables and say \"universe\" clearly into the mic."
   },
   {
     "type": "mcq",
     "category": "Science & Nature",
-    "prompt": "Which season is hot and sunny? ☀️",
+    "prompt": "What force pulls objects toward the center of the Earth? 🍎",
     "options": [
-      "Winter",
-      "Summer",
-      "Autumn",
-      "Rainy"
+      "Magnetism",
+      "Gravity",
+      "Friction",
+      "Electricity"
     ],
-    "answer": "Summer"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ⚽:",
-    "targetWord": "BALL",
-    "chips": [
-      "A",
-      "L",
-      "L",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"PUPPY\" 🐶",
-    "expected": "puppy"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 1 + 15?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍋?",
-    "options": [
-      "Green",
-      "Red",
-      "Yellow",
-      "Brown"
-    ],
-    "answer": "Yellow"
+    "answer": "Gravity",
+    "hint": "It is what makes an apple fall down from a tree."
   },
   {
     "type": "mcq",
     "category": "Computers & Tech",
-    "prompt": "Which key makes all letters CAPITAL when typing?",
+    "prompt": "What is a step-by-step set of instructions for a computer called? 🤖",
     "options": [
-      "Caps Lock",
-      "Spacebar",
-      "Esc",
-      "Tab"
+      "An algorithm",
+      "A monitor",
+      "A browser",
+      "A firewall"
     ],
-    "answer": "Caps Lock"
+    "answer": "An algorithm",
+    "hint": "It is like a recipe that a computer follows step by step."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "How many sides does a hexagon have?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "6",
+    "hint": "\"Hex\" means six!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 6?",
+    "options": [
+      "38",
+      "40",
+      "42",
+      "36"
+    ],
+    "answer": "42",
+    "hint": "Break 7 into parts or add 7 to itself 6 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌉:",
+    "targetWord": "BRIDGE",
+    "chips": [
+      "I",
+      "D",
+      "G",
+      "E",
+      "B",
+      "R"
+    ],
+    "hint": "Starts with \"B\", ends with \"E\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"MAGNETISM\" 🧲",
+    "expected": "magnetism",
+    "hint": "Break it into syllables and say \"magnetism\" clearly into the mic."
   },
   {
     "type": "mcq",
     "category": "Science & Nature",
-    "prompt": "Where do fish live? 🐟",
+    "prompt": "Which material is a good conductor of electricity? ⚡",
     "options": [
-      "In water",
-      "In trees",
-      "In clouds",
-      "In sand"
+      "Rubber",
+      "Plastic",
+      "Copper",
+      "Wood"
     ],
-    "answer": "In water"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ⛵:",
-    "targetWord": "BOAT",
-    "chips": [
-      "O",
-      "A",
-      "T",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"KITTY\" 🐱",
-    "expected": "kitty"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 1?",
-    "options": [
-      "4",
-      "3",
-      "1",
-      "2"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍓?",
-    "options": [
-      "Blue",
-      "Green",
-      "Red",
-      "Black"
-    ],
-    "answer": "Red"
+    "answer": "Copper",
+    "hint": "Metals like the ones inside electrical wires conduct electricity well."
   },
   {
     "type": "mcq",
     "category": "Computers & Tech",
-    "prompt": "What do you use to record your voice on a computer? 🎤",
+    "prompt": "What is the smallest dot of light on a digital screen called?",
     "options": [
-      "Microphone",
-      "Monitor",
-      "Printer",
-      "Mouse"
+      "A byte",
+      "A pixel",
+      "A node",
+      "A frame"
     ],
-    "answer": "Microphone"
+    "answer": "A pixel",
+    "hint": "Short for \"picture element\"!"
   },
   {
     "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which part of a plant grows underground?",
+    "category": "General Knowledge",
+    "prompt": "How many sides does an octagon have?",
     "options": [
-      "Roots",
-      "Leaves",
-      "Flowers",
-      "Fruits"
+      "6",
+      "7",
+      "8",
+      "10"
     ],
-    "answer": "Roots"
+    "answer": "8",
+    "hint": "Think of an octopus’s 8 arms!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 7?",
+    "options": [
+      "43",
+      "45",
+      "47",
+      "49"
+    ],
+    "answer": "49",
+    "hint": "Break 7 into parts or add 7 to itself 7 times."
   },
   {
     "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🦆:",
-    "targetWord": "DUCK",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🚀:",
+    "targetWord": "ROCKET",
     "chips": [
-      "U",
       "C",
       "K",
-      "D"
-    ]
+      "E",
+      "T",
+      "R",
+      "O"
+    ],
+    "hint": "Starts with \"R\", ends with \"T\", and has 6 letters."
   },
   {
     "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"TREE\" 🌳",
-    "expected": "tree"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 2?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🥦?",
-    "options": [
-      "Green",
-      "Pink",
-      "Orange",
-      "Purple"
-    ],
-    "answer": "Green"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which machine helps you make a video call with family?",
-    "options": [
-      "Tablet",
-      "Toaster",
-      "Bicycle",
-      "Clock"
-    ],
-    "answer": "Tablet"
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"EVAPORATION\" 💧",
+    "expected": "evaporation",
+    "hint": "Break it into syllables and say \"evaporation\" clearly into the mic."
   },
   {
     "type": "mcq",
     "category": "Science & Nature",
-    "prompt": "How many legs does a spider have? 🕷️",
+    "prompt": "Which part of a plant makes food using sunlight? 🍃",
+    "options": [
+      "Roots",
+      "Stem",
+      "Leaves",
+      "Bark"
+    ],
+    "answer": "Leaves",
+    "hint": "They contain green chlorophyll!"
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "Which software lets you view websites on the internet? 🌐",
+    "options": [
+      "Compiler",
+      "Web Browser",
+      "Spreadsheet",
+      "Antivirus"
+    ],
+    "answer": "Web Browser",
+    "hint": "Examples include Chrome, Edge, and Safari."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "What is the capital city of India? 🇮🇳",
+    "options": [
+      "Mumbai",
+      "New Delhi",
+      "Kolkata",
+      "Chennai"
+    ],
+    "answer": "New Delhi",
+    "hint": "It is in northern India."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 8?",
+    "options": [
+      "56",
+      "50",
+      "52",
+      "54"
+    ],
+    "answer": "56",
+    "hint": "Break 7 into parts or add 7 to itself 8 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for ⚡:",
+    "targetWord": "ENERGY",
+    "chips": [
+      "E",
+      "R",
+      "G",
+      "Y",
+      "E",
+      "N"
+    ],
+    "hint": "Starts with \"E\", ends with \"Y\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"SKELETON\" 🦴",
+    "expected": "skeleton",
+    "hint": "Break it into syllables and say \"skeleton\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "What is the hardest natural mineral on Earth? 💎",
+    "options": [
+      "Gold",
+      "Iron",
+      "Diamond",
+      "Quartz"
+    ],
+    "answer": "Diamond",
+    "hint": "It is used in jewelry and cutting tools."
+  },
+  {
+    "type": "mcq",
+    "category": "Computers & Tech",
+    "prompt": "How many kilobytes (KB) are in 1 megabyte (MB) in binary storage?",
+    "options": [
+      "100",
+      "512",
+      "1024",
+      "2048"
+    ],
+    "answer": "1024",
+    "hint": "It is a power of 2 just above 1,000."
+  },
+  {
+    "type": "mcq",
+    "category": "General Knowledge",
+    "prompt": "Who invented the practical incandescent light bulb? 💡",
+    "options": [
+      "Thomas Edison",
+      "Isaac Newton",
+      "Albert Einstein",
+      "Galileo"
+    ],
+    "answer": "Thomas Edison",
+    "hint": "He held over 1,000 patents in Menlo Park."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 9?",
+    "options": [
+      "61",
+      "63",
+      "57",
+      "59"
+    ],
+    "answer": "63",
+    "hint": "Break 7 into parts or add 7 to itself 9 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🧲:",
+    "targetWord": "MAGNET",
+    "chips": [
+      "G",
+      "N",
+      "E",
+      "T",
+      "M",
+      "A"
+    ],
+    "hint": "Starts with \"M\", ends with \"T\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"PERSPECTIVE\" 🎨",
+    "expected": "perspective",
+    "hint": "Break it into syllables and say \"perspective\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which type of animal has a backbone? 🐾",
+    "options": [
+      "Vertebrate",
+      "Invertebrate",
+      "Insect",
+      "Mollusk"
+    ],
+    "answer": "Vertebrate",
+    "hint": "Humans, birds, and fish belong to this group."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 10?",
+    "options": [
+      "66",
+      "68",
+      "70",
+      "64"
+    ],
+    "answer": "70",
+    "hint": "Break 7 into parts or add 7 to itself 10 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🫧:",
+    "targetWord": "OXYGEN",
+    "chips": [
+      "Y",
+      "G",
+      "E",
+      "N",
+      "O",
+      "X"
+    ],
+    "hint": "Starts with \"O\", ends with \"N\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"PROCESSOR\" 💻",
+    "expected": "processor",
+    "hint": "Break it into syllables and say \"processor\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which blood cells help fight infections in our body?",
+    "options": [
+      "Red blood cells",
+      "White blood cells",
+      "Platelets",
+      "Plasma"
+    ],
+    "answer": "White blood cells",
+    "hint": "Think of them as the body’s defense soldiers."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 11?",
+    "options": [
+      "71",
+      "73",
+      "75",
+      "77"
+    ],
+    "answer": "77",
+    "hint": "Break 7 into parts or add 7 to itself 11 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 💾:",
+    "targetWord": "MEMORY",
+    "chips": [
+      "M",
+      "O",
+      "R",
+      "Y",
+      "M",
+      "E"
+    ],
+    "hint": "Starts with \"M\", ends with \"Y\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"INTERNET\" 🌐",
+    "expected": "internet",
+    "hint": "Break it into syllables and say \"internet\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "What instrument measures temperature? 🌡️",
+    "options": [
+      "Barometer",
+      "Thermometer",
+      "Compass",
+      "Anemometer"
+    ],
+    "answer": "Thermometer",
+    "hint": "\"Thermo\" means heat!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 7 × 12?",
+    "options": [
+      "84",
+      "78",
+      "80",
+      "82"
+    ],
+    "answer": "84",
+    "hint": "Break 7 into parts or add 7 to itself 12 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌐:",
+    "targetWord": "SERVER",
+    "chips": [
+      "R",
+      "V",
+      "E",
+      "R",
+      "S",
+      "E"
+    ],
+    "hint": "Starts with \"S\", ends with \"R\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"FRACTION\" 🔢",
+    "expected": "fraction",
+    "hint": "Break it into syllables and say \"fraction\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "Which instrument shows direction using Earth’s magnetic field? 🧭",
+    "options": [
+      "Thermometer",
+      "Compass",
+      "Telescope",
+      "Microscope"
+    ],
+    "answer": "Compass",
+    "hint": "Its needle always points North."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 4?",
+    "options": [
+      "32",
+      "26",
+      "28",
+      "30"
+    ],
+    "answer": "32",
+    "hint": "Break 8 into parts or add 8 to itself 4 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 📡:",
+    "targetWord": "ROUTER",
+    "chips": [
+      "U",
+      "T",
+      "E",
+      "R",
+      "R",
+      "O"
+    ],
+    "hint": "Starts with \"R\", ends with \"R\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"CENTURY\" ⏱️",
+    "expected": "century",
+    "hint": "Break it into syllables and say \"century\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Science & Nature",
+    "prompt": "What do we call animals that eat only plants? 🌿",
+    "options": [
+      "Carnivores",
+      "Herbivores",
+      "Omnivores",
+      "Predators"
+    ],
+    "answer": "Herbivores",
+    "hint": "\"Herb\" means plant!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 5?",
+    "options": [
+      "40",
+      "34",
+      "36",
+      "38"
+    ],
+    "answer": "40",
+    "hint": "Break 8 into parts or add 8 to itself 5 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🎨:",
+    "targetWord": "CANVAS",
+    "chips": [
+      "N",
+      "V",
+      "A",
+      "S",
+      "C",
+      "A"
+    ],
+    "hint": "Starts with \"C\", ends with \"S\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"DIRECTION\" 🧭",
+    "expected": "direction",
+    "hint": "Break it into syllables and say \"direction\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 6?",
+    "options": [
+      "48",
+      "42",
+      "44",
+      "46"
+    ],
+    "answer": "48",
+    "hint": "Break 8 into parts or add 8 to itself 6 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🖼️:",
+    "targetWord": "SKETCH",
+    "chips": [
+      "E",
+      "T",
+      "C",
+      "H",
+      "S",
+      "K"
+    ],
+    "hint": "Starts with \"S\", ends with \"H\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"MONUMENT\" 🏛️",
+    "expected": "monument",
+    "hint": "Break it into syllables and say \"monument\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 7?",
+    "options": [
+      "56",
+      "50",
+      "52",
+      "54"
+    ],
+    "answer": "56",
+    "hint": "Break 8 into parts or add 8 to itself 7 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🖌️:",
+    "targetWord": "BRUSH",
+    "chips": [
+      "U",
+      "S",
+      "H",
+      "B",
+      "R"
+    ],
+    "hint": "Starts with \"B\", ends with \"H\", and has 5 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"ATMOSPHERE\" 🌦️",
+    "expected": "atmosphere",
+    "hint": "Break it into syllables and say \"atmosphere\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 8?",
+    "options": [
+      "64",
+      "58",
+      "60",
+      "62"
+    ],
+    "answer": "64",
+    "hint": "Break 8 into parts or add 8 to itself 8 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🔺:",
+    "targetWord": "PRISM",
+    "chips": [
+      "I",
+      "S",
+      "M",
+      "P",
+      "R"
+    ],
+    "hint": "Starts with \"P\", ends with \"M\", and has 5 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"MICROSCOPE\" 🔬",
+    "expected": "microscope",
+    "hint": "Break it into syllables and say \"microscope\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 9?",
+    "options": [
+      "72",
+      "66",
+      "68",
+      "70"
+    ],
+    "answer": "72",
+    "hint": "Break 8 into parts or add 8 to itself 9 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🧊:",
+    "targetWord": "VOLUME",
+    "chips": [
+      "L",
+      "U",
+      "M",
+      "E",
+      "V",
+      "O"
+    ],
+    "hint": "Starts with \"V\", ends with \"E\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"SYMPHONY\" 🎵",
+    "expected": "symphony",
+    "hint": "Break it into syllables and say \"symphony\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 10?",
+    "options": [
+      "80",
+      "74",
+      "76",
+      "78"
+    ],
+    "answer": "80",
+    "hint": "Break 8 into parts or add 8 to itself 10 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🔢:",
+    "targetWord": "FACTOR",
+    "chips": [
+      "C",
+      "T",
+      "O",
+      "R",
+      "F",
+      "A"
+    ],
+    "hint": "Starts with \"F\", ends with \"R\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"BALANCE\" ⚖️",
+    "expected": "balance",
+    "hint": "Break it into syllables and say \"balance\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 11?",
+    "options": [
+      "88",
+      "82",
+      "84",
+      "86"
+    ],
+    "answer": "88",
+    "hint": "Break 8 into parts or add 8 to itself 11 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 💎:",
+    "targetWord": "QUARTZ",
+    "chips": [
+      "A",
+      "R",
+      "T",
+      "Z",
+      "Q",
+      "U"
+    ],
+    "hint": "Starts with \"Q\", ends with \"Z\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"ASTRONAUT\" 🚀",
+    "expected": "astronaut",
+    "hint": "Break it into syllables and say \"astronaut\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 8 × 12?",
+    "options": [
+      "96",
+      "90",
+      "92",
+      "94"
+    ],
+    "answer": "96",
+    "hint": "Break 8 into parts or add 8 to itself 12 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🦴:",
+    "targetWord": "FOSSIL",
+    "chips": [
+      "S",
+      "S",
+      "I",
+      "L",
+      "F",
+      "O"
+    ],
+    "hint": "Starts with \"F\", ends with \"L\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"PENINSULA\" 🌊",
+    "expected": "peninsula",
+    "hint": "Break it into syllables and say \"peninsula\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 4?",
+    "options": [
+      "36",
+      "30",
+      "32",
+      "34"
+    ],
+    "answer": "36",
+    "hint": "Break 9 into parts or add 9 to itself 4 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🏔️:",
+    "targetWord": "SUMMIT",
+    "chips": [
+      "M",
+      "M",
+      "I",
+      "T",
+      "S",
+      "U"
+    ],
+    "hint": "Starts with \"S\", ends with \"T\", and has 6 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"CONDUCTOR\" 🔋",
+    "expected": "conductor",
+    "hint": "Break it into syllables and say \"conductor\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 5?",
+    "options": [
+      "39",
+      "41",
+      "43",
+      "45"
+    ],
+    "answer": "45",
+    "hint": "Break 9 into parts or add 9 to itself 5 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌋:",
+    "targetWord": "VOLCANO",
+    "chips": [
+      "L",
+      "C",
+      "A",
+      "N",
+      "O",
+      "V",
+      "O"
+    ],
+    "hint": "Starts with \"V\", ends with \"O\", and has 7 letters."
+  },
+  {
+    "type": "speech",
+    "category": "Pronunciation Champ",
+    "prompt": "Say this word loud and clear: \"ENCYCLOPEDIA\" 📚",
+    "expected": "encyclopedia",
+    "hint": "Break it into syllables and say \"encyclopedia\" clearly into the mic."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 6?",
+    "options": [
+      "50",
+      "52",
+      "54",
+      "48"
+    ],
+    "answer": "54",
+    "hint": "Break 9 into parts or add 9 to itself 6 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🧭:",
+    "targetWord": "COMPASS",
+    "chips": [
+      "M",
+      "P",
+      "A",
+      "S",
+      "S",
+      "C",
+      "O"
+    ],
+    "hint": "Starts with \"C\", ends with \"S\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 7?",
+    "options": [
+      "61",
+      "63",
+      "57",
+      "59"
+    ],
+    "answer": "63",
+    "hint": "Break 9 into parts or add 9 to itself 7 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 📓:",
+    "targetWord": "JOURNAL",
+    "chips": [
+      "U",
+      "R",
+      "N",
+      "A",
+      "L",
+      "J",
+      "O"
+    ],
+    "hint": "Starts with \"J\", ends with \"L\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 8?",
+    "options": [
+      "72",
+      "66",
+      "68",
+      "70"
+    ],
+    "answer": "72",
+    "hint": "Break 9 into parts or add 9 to itself 8 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 📚:",
+    "targetWord": "LIBRARY",
+    "chips": [
+      "B",
+      "R",
+      "A",
+      "R",
+      "Y",
+      "L",
+      "I"
+    ],
+    "hint": "Starts with \"L\", ends with \"Y\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 9?",
+    "options": [
+      "75",
+      "77",
+      "79",
+      "81"
+    ],
+    "answer": "81",
+    "hint": "Break 9 into parts or add 9 to itself 9 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🔬:",
+    "targetWord": "SCIENCE",
+    "chips": [
+      "I",
+      "E",
+      "N",
+      "C",
+      "E",
+      "S",
+      "C"
+    ],
+    "hint": "Starts with \"S\", ends with \"E\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 10?",
+    "options": [
+      "86",
+      "88",
+      "90",
+      "84"
+    ],
+    "answer": "90",
+    "hint": "Break 9 into parts or add 9 to itself 10 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🏛️:",
+    "targetWord": "HISTORY",
+    "chips": [
+      "S",
+      "T",
+      "O",
+      "R",
+      "Y",
+      "H",
+      "I"
+    ],
+    "hint": "Starts with \"H\", ends with \"Y\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 11?",
+    "options": [
+      "97",
+      "99",
+      "93",
+      "95"
+    ],
+    "answer": "99",
+    "hint": "Break 9 into parts or add 9 to itself 11 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌦️:",
+    "targetWord": "CLIMATE",
+    "chips": [
+      "I",
+      "M",
+      "A",
+      "T",
+      "E",
+      "C",
+      "L"
+    ],
+    "hint": "Starts with \"C\", ends with \"E\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 9 × 12?",
+    "options": [
+      "108",
+      "102",
+      "104",
+      "106"
+    ],
+    "answer": "108",
+    "hint": "Break 9 into parts or add 9 to itself 12 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🍎:",
+    "targetWord": "GRAVITY",
+    "chips": [
+      "A",
+      "V",
+      "I",
+      "T",
+      "Y",
+      "G",
+      "R"
+    ],
+    "hint": "Starts with \"G\", ends with \"Y\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 4?",
+    "options": [
+      "40",
+      "34",
+      "36",
+      "38"
+    ],
+    "answer": "40",
+    "hint": "Break 10 into parts or add 10 to itself 4 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🔭:",
+    "targetWord": "ORBIT",
+    "chips": [
+      "B",
+      "I",
+      "T",
+      "O",
+      "R"
+    ],
+    "hint": "Starts with \"O\", ends with \"T\", and has 5 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 5?",
+    "options": [
+      "46",
+      "48",
+      "50",
+      "44"
+    ],
+    "answer": "50",
+    "hint": "Break 10 into parts or add 10 to itself 5 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🔋:",
+    "targetWord": "CIRCUIT",
+    "chips": [
+      "R",
+      "C",
+      "U",
+      "I",
+      "T",
+      "C",
+      "I"
+    ],
+    "hint": "Starts with \"C\", ends with \"T\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 6?",
+    "options": [
+      "60",
+      "54",
+      "56",
+      "58"
+    ],
+    "answer": "60",
+    "hint": "Break 10 into parts or add 10 to itself 6 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🗺️:",
+    "targetWord": "ATLAS",
+    "chips": [
+      "L",
+      "A",
+      "S",
+      "A",
+      "T"
+    ],
+    "hint": "Starts with \"A\", ends with \"S\", and has 5 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 7?",
+    "options": [
+      "66",
+      "68",
+      "70",
+      "64"
+    ],
+    "answer": "70",
+    "hint": "Break 10 into parts or add 10 to itself 7 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🧪:",
+    "targetWord": "LIQUID",
+    "chips": [
+      "Q",
+      "U",
+      "I",
+      "D",
+      "L",
+      "I"
+    ],
+    "hint": "Starts with \"L\", ends with \"D\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 8?",
+    "options": [
+      "80",
+      "74",
+      "76",
+      "78"
+    ],
+    "answer": "80",
+    "hint": "Break 10 into parts or add 10 to itself 8 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🪨:",
+    "targetWord": "MINERAL",
+    "chips": [
+      "N",
+      "E",
+      "R",
+      "A",
+      "L",
+      "M",
+      "I"
+    ],
+    "hint": "Starts with \"M\", ends with \"L\", and has 7 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 9?",
+    "options": [
+      "86",
+      "88",
+      "90",
+      "84"
+    ],
+    "answer": "90",
+    "hint": "Break 10 into parts or add 10 to itself 9 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🌱:",
+    "targetWord": "POLLEN",
+    "chips": [
+      "L",
+      "L",
+      "E",
+      "N",
+      "P",
+      "O"
+    ],
+    "hint": "Starts with \"P\", ends with \"N\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 10?",
+    "options": [
+      "100",
+      "94",
+      "96",
+      "98"
+    ],
+    "answer": "100",
+    "hint": "Break 10 into parts or add 10 to itself 10 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🦉:",
+    "targetWord": "NOCTURNAL",
+    "chips": [
+      "C",
+      "T",
+      "U",
+      "R",
+      "N",
+      "A",
+      "L",
+      "N",
+      "O"
+    ],
+    "hint": "Starts with \"N\", ends with \"L\", and has 9 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 11?",
+    "options": [
+      "106",
+      "108",
+      "110",
+      "104"
+    ],
+    "answer": "110",
+    "hint": "Break 10 into parts or add 10 to itself 11 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🧮:",
+    "targetWord": "ABACUS",
+    "chips": [
+      "A",
+      "C",
+      "U",
+      "S",
+      "A",
+      "B"
+    ],
+    "hint": "Starts with \"A\", ends with \"S\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 10 × 12?",
+    "options": [
+      "120",
+      "114",
+      "116",
+      "118"
+    ],
+    "answer": "120",
+    "hint": "Break 10 into parts or add 10 to itself 12 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 📏:",
+    "targetWord": "LENGTH",
+    "chips": [
+      "N",
+      "G",
+      "T",
+      "H",
+      "L",
+      "E"
+    ],
+    "hint": "Starts with \"L\", ends with \"H\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 4?",
+    "options": [
+      "44",
+      "38",
+      "40",
+      "42"
+    ],
+    "answer": "44",
+    "hint": "Break 11 into parts or add 11 to itself 4 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for ⚖️:",
+    "targetWord": "WEIGHT",
+    "chips": [
+      "I",
+      "G",
+      "H",
+      "T",
+      "W",
+      "E"
+    ],
+    "hint": "Starts with \"W\", ends with \"T\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 5?",
+    "options": [
+      "53",
+      "55",
+      "49",
+      "51"
+    ],
+    "answer": "55",
+    "hint": "Break 11 into parts or add 11 to itself 5 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for ⏱️:",
+    "targetWord": "SECOND",
+    "chips": [
+      "C",
+      "O",
+      "N",
+      "D",
+      "S",
+      "E"
+    ],
+    "hint": "Starts with \"S\", ends with \"D\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 6?",
+    "options": [
+      "62",
+      "64",
+      "66",
+      "60"
+    ],
+    "answer": "66",
+    "hint": "Break 11 into parts or add 11 to itself 6 times."
+  },
+  {
+    "type": "drag",
+    "category": "Word Builder",
+    "prompt": "Arrange the letters for 🎼:",
+    "targetWord": "MELODY",
+    "chips": [
+      "L",
+      "O",
+      "D",
+      "Y",
+      "M",
+      "E"
+    ],
+    "hint": "Starts with \"M\", ends with \"Y\", and has 6 letters."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 7?",
+    "options": [
+      "71",
+      "73",
+      "75",
+      "77"
+    ],
+    "answer": "77",
+    "hint": "Break 11 into parts or add 11 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 8?",
+    "options": [
+      "88",
+      "82",
+      "84",
+      "86"
+    ],
+    "answer": "88",
+    "hint": "Break 11 into parts or add 11 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 9?",
+    "options": [
+      "97",
+      "99",
+      "93",
+      "95"
+    ],
+    "answer": "99",
+    "hint": "Break 11 into parts or add 11 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 10?",
+    "options": [
+      "106",
+      "108",
+      "110",
+      "104"
+    ],
+    "answer": "110",
+    "hint": "Break 11 into parts or add 11 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 11?",
+    "options": [
+      "115",
+      "117",
+      "119",
+      "121"
+    ],
+    "answer": "121",
+    "hint": "Break 11 into parts or add 11 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 11 × 12?",
+    "options": [
+      "132",
+      "126",
+      "128",
+      "130"
+    ],
+    "answer": "132",
+    "hint": "Break 11 into parts or add 11 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 4?",
+    "options": [
+      "48",
+      "42",
+      "44",
+      "46"
+    ],
+    "answer": "48",
+    "hint": "Break 12 into parts or add 12 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 5?",
+    "options": [
+      "60",
+      "54",
+      "56",
+      "58"
+    ],
+    "answer": "60",
+    "hint": "Break 12 into parts or add 12 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 6?",
+    "options": [
+      "72",
+      "66",
+      "68",
+      "70"
+    ],
+    "answer": "72",
+    "hint": "Break 12 into parts or add 12 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 7?",
+    "options": [
+      "84",
+      "78",
+      "80",
+      "82"
+    ],
+    "answer": "84",
+    "hint": "Break 12 into parts or add 12 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 8?",
+    "options": [
+      "96",
+      "90",
+      "92",
+      "94"
+    ],
+    "answer": "96",
+    "hint": "Break 12 into parts or add 12 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 9?",
+    "options": [
+      "108",
+      "102",
+      "104",
+      "106"
+    ],
+    "answer": "108",
+    "hint": "Break 12 into parts or add 12 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 10?",
+    "options": [
+      "120",
+      "114",
+      "116",
+      "118"
+    ],
+    "answer": "120",
+    "hint": "Break 12 into parts or add 12 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 11?",
+    "options": [
+      "132",
+      "126",
+      "128",
+      "130"
+    ],
+    "answer": "132",
+    "hint": "Break 12 into parts or add 12 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 12 × 12?",
+    "options": [
+      "144",
+      "138",
+      "140",
+      "142"
+    ],
+    "answer": "144",
+    "hint": "Break 12 into parts or add 12 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 4?",
+    "options": [
+      "52",
+      "46",
+      "48",
+      "50"
+    ],
+    "answer": "52",
+    "hint": "Break 13 into parts or add 13 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 5?",
+    "options": [
+      "59",
+      "61",
+      "63",
+      "65"
+    ],
+    "answer": "65",
+    "hint": "Break 13 into parts or add 13 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 6?",
+    "options": [
+      "74",
+      "76",
+      "78",
+      "72"
+    ],
+    "answer": "78",
+    "hint": "Break 13 into parts or add 13 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 7?",
+    "options": [
+      "89",
+      "91",
+      "85",
+      "87"
+    ],
+    "answer": "91",
+    "hint": "Break 13 into parts or add 13 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 8?",
+    "options": [
+      "104",
+      "98",
+      "100",
+      "102"
+    ],
+    "answer": "104",
+    "hint": "Break 13 into parts or add 13 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 9?",
+    "options": [
+      "111",
+      "113",
+      "115",
+      "117"
+    ],
+    "answer": "117",
+    "hint": "Break 13 into parts or add 13 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 10?",
+    "options": [
+      "126",
+      "128",
+      "130",
+      "124"
+    ],
+    "answer": "130",
+    "hint": "Break 13 into parts or add 13 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 11?",
+    "options": [
+      "141",
+      "143",
+      "137",
+      "139"
+    ],
+    "answer": "143",
+    "hint": "Break 13 into parts or add 13 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 13 × 12?",
+    "options": [
+      "156",
+      "150",
+      "152",
+      "154"
+    ],
+    "answer": "156",
+    "hint": "Break 13 into parts or add 13 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 4?",
+    "options": [
+      "56",
+      "50",
+      "52",
+      "54"
+    ],
+    "answer": "56",
+    "hint": "Break 14 into parts or add 14 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 5?",
+    "options": [
+      "66",
+      "68",
+      "70",
+      "64"
+    ],
+    "answer": "70",
+    "hint": "Break 14 into parts or add 14 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 6?",
+    "options": [
+      "84",
+      "78",
+      "80",
+      "82"
+    ],
+    "answer": "84",
+    "hint": "Break 14 into parts or add 14 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 7?",
+    "options": [
+      "94",
+      "96",
+      "98",
+      "92"
+    ],
+    "answer": "98",
+    "hint": "Break 14 into parts or add 14 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 8?",
+    "options": [
+      "112",
+      "106",
+      "108",
+      "110"
+    ],
+    "answer": "112",
+    "hint": "Break 14 into parts or add 14 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 9?",
+    "options": [
+      "122",
+      "124",
+      "126",
+      "120"
+    ],
+    "answer": "126",
+    "hint": "Break 14 into parts or add 14 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 10?",
+    "options": [
+      "140",
+      "134",
+      "136",
+      "138"
+    ],
+    "answer": "140",
+    "hint": "Break 14 into parts or add 14 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 11?",
+    "options": [
+      "150",
+      "152",
+      "154",
+      "148"
+    ],
+    "answer": "154",
+    "hint": "Break 14 into parts or add 14 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 14 × 12?",
+    "options": [
+      "168",
+      "162",
+      "164",
+      "166"
+    ],
+    "answer": "168",
+    "hint": "Break 14 into parts or add 14 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 4?",
+    "options": [
+      "60",
+      "54",
+      "56",
+      "58"
+    ],
+    "answer": "60",
+    "hint": "Break 15 into parts or add 15 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 5?",
+    "options": [
+      "73",
+      "75",
+      "69",
+      "71"
+    ],
+    "answer": "75",
+    "hint": "Break 15 into parts or add 15 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 6?",
+    "options": [
+      "86",
+      "88",
+      "90",
+      "84"
+    ],
+    "answer": "90",
+    "hint": "Break 15 into parts or add 15 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 7?",
+    "options": [
+      "99",
+      "101",
+      "103",
+      "105"
+    ],
+    "answer": "105",
+    "hint": "Break 15 into parts or add 15 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 8?",
+    "options": [
+      "120",
+      "114",
+      "116",
+      "118"
+    ],
+    "answer": "120",
+    "hint": "Break 15 into parts or add 15 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 9?",
+    "options": [
+      "133",
+      "135",
+      "129",
+      "131"
+    ],
+    "answer": "135",
+    "hint": "Break 15 into parts or add 15 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 10?",
+    "options": [
+      "146",
+      "148",
+      "150",
+      "144"
+    ],
+    "answer": "150",
+    "hint": "Break 15 into parts or add 15 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 11?",
+    "options": [
+      "159",
+      "161",
+      "163",
+      "165"
+    ],
+    "answer": "165",
+    "hint": "Break 15 into parts or add 15 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 15 × 12?",
+    "options": [
+      "180",
+      "174",
+      "176",
+      "178"
+    ],
+    "answer": "180",
+    "hint": "Break 15 into parts or add 15 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 4?",
+    "options": [
+      "64",
+      "58",
+      "60",
+      "62"
+    ],
+    "answer": "64",
+    "hint": "Break 16 into parts or add 16 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 5?",
+    "options": [
+      "80",
+      "74",
+      "76",
+      "78"
+    ],
+    "answer": "80",
+    "hint": "Break 16 into parts or add 16 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 6?",
+    "options": [
+      "96",
+      "90",
+      "92",
+      "94"
+    ],
+    "answer": "96",
+    "hint": "Break 16 into parts or add 16 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 7?",
+    "options": [
+      "112",
+      "106",
+      "108",
+      "110"
+    ],
+    "answer": "112",
+    "hint": "Break 16 into parts or add 16 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 8?",
+    "options": [
+      "128",
+      "122",
+      "124",
+      "126"
+    ],
+    "answer": "128",
+    "hint": "Break 16 into parts or add 16 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 9?",
+    "options": [
+      "144",
+      "138",
+      "140",
+      "142"
+    ],
+    "answer": "144",
+    "hint": "Break 16 into parts or add 16 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 10?",
+    "options": [
+      "160",
+      "154",
+      "156",
+      "158"
+    ],
+    "answer": "160",
+    "hint": "Break 16 into parts or add 16 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 11?",
+    "options": [
+      "176",
+      "170",
+      "172",
+      "174"
+    ],
+    "answer": "176",
+    "hint": "Break 16 into parts or add 16 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 × 12?",
+    "options": [
+      "192",
+      "186",
+      "188",
+      "190"
+    ],
+    "answer": "192",
+    "hint": "Break 16 into parts or add 16 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 4?",
+    "options": [
+      "68",
+      "62",
+      "64",
+      "66"
+    ],
+    "answer": "68",
+    "hint": "Break 17 into parts or add 17 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 5?",
+    "options": [
+      "79",
+      "81",
+      "83",
+      "85"
+    ],
+    "answer": "85",
+    "hint": "Break 17 into parts or add 17 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 6?",
+    "options": [
+      "98",
+      "100",
+      "102",
+      "96"
+    ],
+    "answer": "102",
+    "hint": "Break 17 into parts or add 17 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 7?",
+    "options": [
+      "117",
+      "119",
+      "113",
+      "115"
+    ],
+    "answer": "119",
+    "hint": "Break 17 into parts or add 17 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 8?",
+    "options": [
+      "136",
+      "130",
+      "132",
+      "134"
+    ],
+    "answer": "136",
+    "hint": "Break 17 into parts or add 17 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 9?",
+    "options": [
+      "147",
+      "149",
+      "151",
+      "153"
+    ],
+    "answer": "153",
+    "hint": "Break 17 into parts or add 17 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 10?",
+    "options": [
+      "166",
+      "168",
+      "170",
+      "164"
+    ],
+    "answer": "170",
+    "hint": "Break 17 into parts or add 17 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 11?",
+    "options": [
+      "185",
+      "187",
+      "181",
+      "183"
+    ],
+    "answer": "187",
+    "hint": "Break 17 into parts or add 17 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 17 × 12?",
+    "options": [
+      "204",
+      "198",
+      "200",
+      "202"
+    ],
+    "answer": "204",
+    "hint": "Break 17 into parts or add 17 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 4?",
+    "options": [
+      "72",
+      "66",
+      "68",
+      "70"
+    ],
+    "answer": "72",
+    "hint": "Break 18 into parts or add 18 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 5?",
+    "options": [
+      "86",
+      "88",
+      "90",
+      "84"
+    ],
+    "answer": "90",
+    "hint": "Break 18 into parts or add 18 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 6?",
+    "options": [
+      "108",
+      "102",
+      "104",
+      "106"
+    ],
+    "answer": "108",
+    "hint": "Break 18 into parts or add 18 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 7?",
+    "options": [
+      "122",
+      "124",
+      "126",
+      "120"
+    ],
+    "answer": "126",
+    "hint": "Break 18 into parts or add 18 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 8?",
+    "options": [
+      "144",
+      "138",
+      "140",
+      "142"
+    ],
+    "answer": "144",
+    "hint": "Break 18 into parts or add 18 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 9?",
+    "options": [
+      "158",
+      "160",
+      "162",
+      "156"
+    ],
+    "answer": "162",
+    "hint": "Break 18 into parts or add 18 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 10?",
+    "options": [
+      "180",
+      "174",
+      "176",
+      "178"
+    ],
+    "answer": "180",
+    "hint": "Break 18 into parts or add 18 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 11?",
+    "options": [
+      "194",
+      "196",
+      "198",
+      "192"
+    ],
+    "answer": "198",
+    "hint": "Break 18 into parts or add 18 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 18 × 12?",
+    "options": [
+      "216",
+      "210",
+      "212",
+      "214"
+    ],
+    "answer": "216",
+    "hint": "Break 18 into parts or add 18 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 4?",
+    "options": [
+      "76",
+      "70",
+      "72",
+      "74"
+    ],
+    "answer": "76",
+    "hint": "Break 19 into parts or add 19 to itself 4 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 5?",
+    "options": [
+      "93",
+      "95",
+      "89",
+      "91"
+    ],
+    "answer": "95",
+    "hint": "Break 19 into parts or add 19 to itself 5 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 6?",
+    "options": [
+      "110",
+      "112",
+      "114",
+      "108"
+    ],
+    "answer": "114",
+    "hint": "Break 19 into parts or add 19 to itself 6 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 7?",
+    "options": [
+      "127",
+      "129",
+      "131",
+      "133"
+    ],
+    "answer": "133",
+    "hint": "Break 19 into parts or add 19 to itself 7 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 8?",
+    "options": [
+      "152",
+      "146",
+      "148",
+      "150"
+    ],
+    "answer": "152",
+    "hint": "Break 19 into parts or add 19 to itself 8 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 9?",
+    "options": [
+      "169",
+      "171",
+      "165",
+      "167"
+    ],
+    "answer": "171",
+    "hint": "Break 19 into parts or add 19 to itself 9 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 10?",
+    "options": [
+      "186",
+      "188",
+      "190",
+      "184"
+    ],
+    "answer": "190",
+    "hint": "Break 19 into parts or add 19 to itself 10 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 11?",
+    "options": [
+      "203",
+      "205",
+      "207",
+      "209"
+    ],
+    "answer": "209",
+    "hint": "Break 19 into parts or add 19 to itself 11 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 19 × 12?",
+    "options": [
+      "228",
+      "222",
+      "224",
+      "226"
+    ],
+    "answer": "228",
+    "hint": "Break 19 into parts or add 19 to itself 12 times."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 16 ÷ 4?",
     "options": [
       "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 4 multiplied by what number equals 16?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 20 ÷ 4?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "Ask yourself: 4 multiplied by what number equals 20?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 24 ÷ 4?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "2"
+    ],
+    "answer": "6",
+    "hint": "Ask yourself: 4 multiplied by what number equals 24?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 28 ÷ 4?",
+    "options": [
+      "9",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "7",
+    "hint": "Ask yourself: 4 multiplied by what number equals 28?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 32 ÷ 4?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 4 multiplied by what number equals 32?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 36 ÷ 4?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 4 multiplied by what number equals 36?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 40 ÷ 4?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 4 multiplied by what number equals 40?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 44 ÷ 4?",
+    "options": [
+      "9",
+      "11",
+      "5",
+      "7"
+    ],
+    "answer": "11",
+    "hint": "Ask yourself: 4 multiplied by what number equals 44?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 48 ÷ 4?",
+    "options": [
+      "12",
       "6",
       "8",
       "10"
     ],
-    "answer": "8"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🦁:",
-    "targetWord": "LION",
-    "chips": [
-      "I",
-      "O",
-      "N",
-      "L"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"RAINBOW\" 🌈",
-    "expected": "rainbow"
+    "answer": "12",
+    "hint": "Ask yourself: 4 multiplied by what number equals 48?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 3?",
+    "category": "Math Challenge",
+    "prompt": "What is 52 ÷ 4?",
     "options": [
-      "2",
-      "3",
+      "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "answer": "13",
+    "hint": "Ask yourself: 4 multiplied by what number equals 52?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 56 ÷ 4?",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 4 multiplied by what number equals 56?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 60 ÷ 4?",
+    "options": [
+      "13",
+      "15",
+      "9",
+      "11"
+    ],
+    "answer": "15",
+    "hint": "Ask yourself: 4 multiplied by what number equals 60?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 20 ÷ 5?",
+    "options": [
       "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which color matches 🍆?",
-    "options": [
-      "Yellow",
-      "Purple",
-      "White",
-      "Green"
-    ],
-    "answer": "Purple"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Where do you save your digital drawings on a computer?",
-    "options": [
-      "In a folder",
-      "In a shoe",
-      "In a cup",
-      "In a bag"
-    ],
-    "answer": "In a folder"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "How many legs does a dog have? 🐶",
-    "options": [
       "2",
-      "4",
       "6",
       "8"
     ],
-    "answer": "4"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐻:",
-    "targetWord": "BEAR",
-    "chips": [
-      "E",
-      "A",
-      "R",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BOOK\" 📚",
-    "expected": "book"
+    "answer": "4",
+    "hint": "Ask yourself: 5 multiplied by what number equals 20?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 4?",
+    "category": "Math Challenge",
+    "prompt": "What is 25 ÷ 5?",
     "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which shape has 3 straight sides? 🔺",
-    "options": [
-      "Circle",
-      "Triangle",
-      "Square",
-      "Oval"
-    ],
-    "answer": "Triangle"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which symbol shows Wi-Fi internet is connected? 📶",
-    "options": [
-      "Signal bars",
-      "Scissors",
-      "Spoon",
-      "Apple"
-    ],
-    "answer": "Signal bars"
-  },
-  {
-    "type": "mcq",
-    "category": "Science & Nature",
-    "prompt": "Which bird cannot fly but loves to swim in ice? 🐧",
-    "options": [
-      "Penguin",
-      "Eagle",
-      "Parrot",
-      "Sparrow"
-    ],
-    "answer": "Penguin"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🥛:",
-    "targetWord": "MILK",
-    "chips": [
-      "I",
-      "L",
-      "K",
-      "M"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"MUSIC\" 🎵",
-    "expected": "music"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 5?",
-    "options": [
-      "6",
+      "3",
       "7",
-      "4",
+      "9",
       "5"
     ],
-    "answer": "7"
+    "answer": "5",
+    "hint": "Ask yourself: 5 multiplied by what number equals 25?"
   },
   {
     "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which shape has 4 equal sides? 🟦",
-    "options": [
-      "Triangle",
-      "Square",
-      "Circle",
-      "Star"
-    ],
-    "answer": "Square"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What happens when a tablet battery reaches 0%?",
-    "options": [
-      "It turns off",
-      "It flies",
-      "It rains",
-      "It sings"
-    ],
-    "answer": "It turns off"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🌧️:",
-    "targetWord": "RAIN",
-    "chips": [
-      "A",
-      "I",
-      "N",
-      "R"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"ROCKET\" 🚀",
-    "expected": "rocket"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 6?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which shape is round with no corners? ⚪",
-    "options": [
-      "Square",
-      "Rectangle",
-      "Circle",
-      "Triangle"
-    ],
-    "answer": "Circle"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which key erases the letter you just typed? ⌨️",
-    "options": [
-      "Backspace",
-      "Spacebar",
-      "Caps Lock",
-      "Shift"
-    ],
-    "answer": "Backspace"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ❄️:",
-    "targetWord": "SNOW",
-    "chips": [
-      "N",
-      "O",
-      "W",
-      "S"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BUTTERFLY\" 🦋",
-    "expected": "butterfly"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 7?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "How many colors are in a rainbow? 🌈",
-    "options": [
-      "3",
-      "5",
-      "7",
-      "9"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What shape is most computer screens?",
-    "options": [
-      "Rectangle",
-      "Triangle",
-      "Circle",
-      "Star"
-    ],
-    "answer": "Rectangle"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ✋:",
-    "targetWord": "HAND",
-    "chips": [
-      "A",
-      "N",
-      "D",
-      "H"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BANANA\" 🍌",
-    "expected": "banana"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 8?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What do you use to color inside a coloring book? 🖍️",
-    "options": [
-      "Crayons",
-      "Spoon",
-      "Key",
-      "Comb"
-    ],
-    "answer": "Crayons"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "Which part of a laptop folds open and closed?",
-    "options": [
-      "The screen",
-      "The mouse",
-      "The printer",
-      "The cable"
-    ],
-    "answer": "The screen"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🦶:",
-    "targetWord": "FOOT",
-    "chips": [
-      "O",
-      "O",
-      "T",
-      "F"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BERRY\" 🍓",
-    "expected": "berry"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 9?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which tool cuts paper in art class? ✂️",
-    "options": [
-      "Scissors",
-      "Brush",
-      "Crayon",
-      "Tape"
-    ],
-    "answer": "Scissors"
-  },
-  {
-    "type": "mcq",
-    "category": "Computers & Tech",
-    "prompt": "What do you click twice to open a folder on a PC?",
-    "options": [
-      "Mouse button",
-      "Power cord",
-      "Speaker",
-      "Screen"
-    ],
-    "answer": "Mouse button"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🚪:",
-    "targetWord": "DOOR",
-    "chips": [
-      "O",
-      "O",
-      "R",
-      "D"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"LION\" 🦁",
-    "expected": "lion"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 10?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What do you use to stick two papers together?🧴",
-    "options": [
-      "Glue",
-      "Eraser",
-      "Pencil",
-      "Chalk"
-    ],
-    "answer": "Glue"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 💡:",
-    "targetWord": "LAMP",
-    "chips": [
-      "A",
-      "M",
-      "P",
-      "L"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"ELEPHANT\" 🐘",
-    "expected": "elephant"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 11?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which tool helps draw a straight line? 📏",
-    "options": [
-      "Ruler",
-      "Sponge",
-      "Ball",
-      "Cup"
-    ],
-    "answer": "Ruler"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🖊️:",
-    "targetWord": "PEN",
-    "chips": [
-      "E",
-      "N",
-      "P"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"MOON\" 🌙",
-    "expected": "moon"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 12?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What color do you get by mixing black and white?",
-    "options": [
-      "Gray",
-      "Green",
-      "Orange",
-      "Yellow"
-    ],
-    "answer": "Gray"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for ☕:",
-    "targetWord": "CUP",
-    "chips": [
-      "U",
-      "P",
-      "C"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"CLOUD\" ☁️",
-    "expected": "cloud"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 13?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What color do you get by mixing red and white?",
-    "options": [
-      "Blue",
-      "Pink",
-      "Green",
-      "Brown"
-    ],
-    "answer": "Pink"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐷:",
-    "targetWord": "PIG",
-    "chips": [
-      "I",
-      "G",
-      "P"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BALLOON\" 🎈",
-    "expected": "balloon"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 14?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which shape looks like an egg? 🥚",
-    "options": [
-      "Square",
-      "Oval",
-      "Triangle",
-      "Cube"
-    ],
-    "answer": "Oval"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐮:",
-    "targetWord": "COW",
-    "chips": [
-      "O",
-      "W",
-      "C"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"CAKE\" 🎂",
-    "expected": "cake"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 2 + 15?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which shape has 5 points in the night sky? ⭐",
-    "options": [
-      "Circle",
-      "Star",
-      "Square",
-      "Oval"
-    ],
-    "answer": "Star"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🐜:",
-    "targetWord": "ANT",
-    "chips": [
-      "N",
-      "T",
-      "A"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"HOUSE\" 🏠",
-    "expected": "house"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 1?",
+    "category": "Math Challenge",
+    "prompt": "What is 30 ÷ 5?",
     "options": [
       "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What do artists wear to keep clothes clean while painting?",
-    "options": [
-      "Apron",
-      "Helmet",
-      "Boots",
-      "Gloves"
-    ],
-    "answer": "Apron"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🦉:",
-    "targetWord": "OWL",
-    "chips": [
-      "W",
-      "L",
-      "O"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"TRAIN\" 🚂",
-    "expected": "train"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 2?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "What do you draw on with chalk at school?",
-    "options": [
-      "Blackboard",
-      "Pillow",
-      "Plate",
-      "Mirror"
-    ],
-    "answer": "Blackboard"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🦊:",
-    "targetWord": "FOX",
-    "chips": [
-      "O",
-      "X",
-      "F"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"SOCCER\" ⚽",
-    "expected": "soccer"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 3?",
-    "options": [
-      "4",
-      "5",
+      "8",
       "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Drawing & Art",
-    "prompt": "Which one is a warm color like the sun?",
-    "options": [
-      "Blue",
-      "Yellow",
-      "Green",
-      "Purple"
-    ],
-    "answer": "Yellow"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🔑:",
-    "targetWord": "KEY",
-    "chips": [
-      "E",
-      "Y",
-      "K"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"FISH\" 🐟",
-    "expected": "fish"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 4?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🗺️:",
-    "targetWord": "MAP",
-    "chips": [
-      "A",
-      "P",
-      "M"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"DUCK\" 🦆",
-    "expected": "duck"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 5?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🚗:",
-    "targetWord": "CAR",
-    "chips": [
-      "A",
-      "R",
-      "C"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"FROG\" 🐸",
-    "expected": "frog"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 6?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🚐:",
-    "targetWord": "VAN",
-    "chips": [
-      "A",
-      "N",
-      "V"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"CROWN\" 👑",
-    "expected": "crown"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 7?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🛏️:",
-    "targetWord": "BED",
-    "chips": [
-      "E",
-      "D",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"BELL\" 🔔",
-    "expected": "bell"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 8?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 📦:",
-    "targetWord": "BOX",
-    "chips": [
-      "O",
-      "X",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"KITE\" 🪁",
-    "expected": "kite"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 9?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 👜:",
-    "targetWord": "BAG",
-    "chips": [
-      "A",
-      "G",
-      "B"
-    ]
-  },
-  {
-    "type": "speech",
-    "category": "Say It Out Loud!",
-    "prompt": "Say the word: \"TEDDY\" 🧸",
-    "expected": "teddy"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 10?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🧸:",
-    "targetWord": "TOY",
-    "chips": [
-      "O",
-      "Y",
-      "T"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 11?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🍎:",
-    "targetWord": "RED",
-    "chips": [
-      "E",
-      "D",
-      "R"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 12?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🍌:",
-    "targetWord": "PEEL",
-    "chips": [
-      "E",
-      "E",
-      "L",
-      "P"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 13?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🍇:",
-    "targetWord": "PLUM",
-    "chips": [
-      "L",
-      "U",
-      "M",
-      "P"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 14?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🍐:",
-    "targetWord": "PEAR",
-    "chips": [
-      "E",
-      "A",
-      "R",
-      "P"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 3 + 15?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🌽:",
-    "targetWord": "CORN",
-    "chips": [
-      "O",
-      "R",
-      "N",
-      "C"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 1?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🍞:",
-    "targetWord": "LOAF",
-    "chips": [
-      "O",
-      "A",
-      "F",
-      "L"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 2?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🥚:",
-    "targetWord": "EGG",
-    "chips": [
-      "G",
-      "G",
-      "E"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 3?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🧀:",
-    "targetWord": "BITE",
-    "chips": [
-      "I",
-      "T",
-      "E",
-      "B"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 4?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🥁:",
-    "targetWord": "DRUM",
-    "chips": [
-      "R",
-      "U",
-      "M",
-      "D"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 5?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🔔:",
-    "targetWord": "BELL",
-    "chips": [
-      "E",
-      "L",
-      "L",
-      "B"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 6?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🪁:",
-    "targetWord": "KITE",
-    "chips": [
-      "I",
-      "T",
-      "E",
-      "K"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 7?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 🚂:",
-    "targetWord": "RAIL",
-    "chips": [
-      "A",
-      "I",
-      "L",
-      "R"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 8?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "drag",
-    "category": "Spelling Fun",
-    "prompt": "Spell the word for 👑:",
-    "targetWord": "KING",
-    "chips": [
-      "I",
-      "N",
-      "G",
-      "K"
-    ]
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 9?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 10?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 11?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 12?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 13?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 14?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 4 + 15?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 1?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 2?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 3?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 4?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 5?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 6?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 7?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 8?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 9?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 10?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 11?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 12?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 13?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 14?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 + 15?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 1?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 2?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 3?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 4?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 5?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 6?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 7?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 8?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 9?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 10?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 11?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 12?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 13?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 14?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 + 15?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 1?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 2?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 3?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 4?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 5?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 6?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 7?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 8?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 9?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 10?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 11?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 12?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 13?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 14?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 + 15?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 1?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 2?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 3?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 4?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 5?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 6?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 7?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 8?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 9?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 10?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 11?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 12?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 13?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 14?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 + 15?",
-    "options": [
-      "22",
-      "23",
-      "20",
-      "21"
-    ],
-    "answer": "23"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 1?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 2?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 3?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 4?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 5?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 6?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 7?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 8?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 9?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 10?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 11?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 12?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 13?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 14?",
-    "options": [
-      "22",
-      "23",
-      "20",
-      "21"
-    ],
-    "answer": "23"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 + 15?",
-    "options": [
-      "24",
-      "21",
-      "22",
-      "23"
-    ],
-    "answer": "24"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 1?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 2?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 3?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 4?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 5?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 6?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 7?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 8?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 9?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 10?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 11?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 12?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 13?",
-    "options": [
-      "22",
-      "23",
-      "20",
-      "21"
-    ],
-    "answer": "23"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 14?",
-    "options": [
-      "24",
-      "21",
-      "22",
-      "23"
-    ],
-    "answer": "24"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 + 15?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "answer": "25"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 1?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 2?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 3?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 4?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 5?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 6?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 7?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 8?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 9?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 10?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 11?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 12?",
-    "options": [
-      "22",
-      "23",
-      "20",
-      "21"
-    ],
-    "answer": "23"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 13?",
-    "options": [
-      "24",
-      "21",
-      "22",
-      "23"
-    ],
-    "answer": "24"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 14?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "answer": "25"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 + 15?",
-    "options": [
-      "24",
-      "25",
-      "26",
-      "23"
-    ],
-    "answer": "26"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 1?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 2?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 3?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 4?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 5?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 6?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 7?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 8?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 9?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 10?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 11?",
-    "options": [
-      "22",
-      "23",
-      "20",
-      "21"
-    ],
-    "answer": "23"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 12?",
-    "options": [
-      "24",
-      "21",
-      "22",
-      "23"
-    ],
-    "answer": "24"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 13?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "answer": "25"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 14?",
-    "options": [
-      "24",
-      "25",
-      "26",
-      "23"
-    ],
-    "answer": "26"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 + 15?",
-    "options": [
-      "26",
-      "27",
-      "24",
-      "25"
-    ],
-    "answer": "27"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 1?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 2?",
-    "options": [
-      "14",
-      "15",
-      "12",
-      "13"
-    ],
-    "answer": "15"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 3?",
-    "options": [
-      "16",
-      "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 4?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "answer": "17"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 5?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "15"
-    ],
-    "answer": "18"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 6?",
-    "options": [
-      "18",
-      "19",
-      "16",
-      "17"
-    ],
-    "answer": "19"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 7?",
-    "options": [
-      "20",
-      "17",
-      "18",
-      "19"
-    ],
-    "answer": "20"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 8?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "answer": "21"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 9?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "19"
-    ],
-    "answer": "22"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 10?",
-    "options": [
-      "22",
-      "23",
-      "20",
-      "21"
-    ],
-    "answer": "23"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 11?",
-    "options": [
-      "24",
-      "21",
-      "22",
-      "23"
-    ],
-    "answer": "24"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 + 12?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "answer": "25"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 - 1?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 - 2?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 - 3?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 5 - 4?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 - 1?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 - 2?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 - 3?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 - 4?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 6 - 5?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 - 1?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 - 2?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 - 3?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 - 4?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 - 5?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 7 - 6?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 1?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 2?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 3?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 4?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 5?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 6?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 8 - 7?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 1?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 2?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 3?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 4?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 5?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 6?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 7?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 9 - 8?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 1?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 2?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 3?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 4?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 5?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 6?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 7?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 8?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 10 - 9?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 1?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 2?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 3?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 4?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 5?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 6?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 7?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 8?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 9?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 11 - 10?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 1?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 2?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 3?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 4?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 5?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 6?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 7?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 8?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 9?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 10?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 12 - 11?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 1?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 2?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 3?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 4?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 5?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 6?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 7?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 8?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 9?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 10?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 11?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 13 - 12?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 1?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 2?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 3?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 4?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 5?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "answer": "9"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 6?",
-    "options": [
-      "8",
-      "5",
-      "6",
-      "7"
-    ],
-    "answer": "8"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 7?",
-    "options": [
-      "6",
-      "7",
-      "4",
-      "5"
-    ],
-    "answer": "7"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 8?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "3"
-    ],
-    "answer": "6"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 9?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": "5"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 10?",
-    "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 11?",
-    "options": [
-      "2",
-      "3",
-      "0",
-      "1"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 12?",
-    "options": [
-      "1",
-      "3",
-      "2",
-      "0"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 14 - 13?",
-    "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 15 - 1?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "11"
-    ],
-    "answer": "14"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 15 - 2?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "answer": "13"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 15 - 3?",
-    "options": [
-      "12",
-      "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 15 - 4?",
-    "options": [
-      "10",
-      "11",
-      "8",
-      "9"
-    ],
-    "answer": "11"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "What is 15 - 5?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "7"
-    ],
-    "answer": "10"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 1?",
-    "options": [
-      "3",
-      "4",
-      "2",
-      "1"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 2?",
-    "options": [
-      "4",
-      "3",
-      "1",
       "2"
     ],
-    "answer": "3"
+    "answer": "6",
+    "hint": "Ask yourself: 5 multiplied by what number equals 30?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 3?",
+    "category": "Math Challenge",
+    "prompt": "What is 35 ÷ 5?",
     "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-    ],
-    "answer": "4"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 4?",
-    "options": [
-      "2",
+      "9",
+      "7",
       "3",
-      "4",
       "5"
     ],
-    "answer": "5"
+    "answer": "7",
+    "hint": "Ask yourself: 5 multiplied by what number equals 35?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 5?",
+    "category": "Math Challenge",
+    "prompt": "What is 40 ÷ 5?",
     "options": [
+      "8",
+      "2",
       "4",
-      "5",
-      "6",
-      "3"
+      "6"
     ],
-    "answer": "6"
+    "answer": "8",
+    "hint": "Ask yourself: 5 multiplied by what number equals 40?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 6?",
+    "category": "Math Challenge",
+    "prompt": "What is 45 ÷ 5?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 5 multiplied by what number equals 45?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 50 ÷ 5?",
     "options": [
       "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 5 multiplied by what number equals 50?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 55 ÷ 5?",
+    "options": [
+      "9",
+      "11",
+      "5",
+      "7"
+    ],
+    "answer": "11",
+    "hint": "Ask yourself: 5 multiplied by what number equals 55?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 60 ÷ 5?",
+    "options": [
+      "12",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12",
+    "hint": "Ask yourself: 5 multiplied by what number equals 60?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 65 ÷ 5?",
+    "options": [
       "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "answer": "13",
+    "hint": "Ask yourself: 5 multiplied by what number equals 65?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 70 ÷ 5?",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 5 multiplied by what number equals 70?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 75 ÷ 5?",
+    "options": [
+      "13",
+      "15",
+      "9",
+      "11"
+    ],
+    "answer": "15",
+    "hint": "Ask yourself: 5 multiplied by what number equals 75?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 24 ÷ 6?",
+    "options": [
       "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 6 multiplied by what number equals 24?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 30 ÷ 6?",
+    "options": [
+      "3",
+      "7",
+      "9",
       "5"
     ],
-    "answer": "7"
+    "answer": "5",
+    "hint": "Ask yourself: 6 multiplied by what number equals 30?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 7?",
+    "category": "Math Challenge",
+    "prompt": "What is 36 ÷ 6?",
     "options": [
+      "4",
       "8",
-      "5",
       "6",
-      "7"
+      "2"
     ],
-    "answer": "8"
+    "answer": "6",
+    "hint": "Ask yourself: 6 multiplied by what number equals 36?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 8?",
+    "category": "Math Challenge",
+    "prompt": "What is 42 ÷ 6?",
     "options": [
-      "6",
+      "9",
       "7",
-      "8",
-      "9"
+      "3",
+      "5"
     ],
-    "answer": "9"
+    "answer": "7",
+    "hint": "Ask yourself: 6 multiplied by what number equals 42?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 9?",
+    "category": "Math Challenge",
+    "prompt": "What is 48 ÷ 6?",
     "options": [
       "8",
-      "9",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 6 multiplied by what number equals 48?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 54 ÷ 6?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 6 multiplied by what number equals 54?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 60 ÷ 6?",
+    "options": [
+      "6",
+      "8",
       "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 6 multiplied by what number equals 60?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 66 ÷ 6?",
+    "options": [
+      "9",
+      "11",
+      "5",
       "7"
     ],
-    "answer": "10"
+    "answer": "11",
+    "hint": "Ask yourself: 6 multiplied by what number equals 66?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 10?",
+    "category": "Math Challenge",
+    "prompt": "What is 72 ÷ 6?",
+    "options": [
+      "12",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12",
+    "hint": "Ask yourself: 6 multiplied by what number equals 72?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 78 ÷ 6?",
+    "options": [
+      "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "answer": "13",
+    "hint": "Ask yourself: 6 multiplied by what number equals 78?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 84 ÷ 6?",
     "options": [
       "10",
-      "11",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 6 multiplied by what number equals 84?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 90 ÷ 6?",
+    "options": [
+      "13",
+      "15",
+      "9",
+      "11"
+    ],
+    "answer": "15",
+    "hint": "Ask yourself: 6 multiplied by what number equals 90?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 28 ÷ 7?",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 7 multiplied by what number equals 28?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 35 ÷ 7?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "Ask yourself: 7 multiplied by what number equals 35?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 42 ÷ 7?",
+    "options": [
+      "4",
       "8",
+      "6",
+      "2"
+    ],
+    "answer": "6",
+    "hint": "Ask yourself: 7 multiplied by what number equals 42?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 49 ÷ 7?",
+    "options": [
+      "9",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "7",
+    "hint": "Ask yourself: 7 multiplied by what number equals 49?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 56 ÷ 7?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 7 multiplied by what number equals 56?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 63 ÷ 7?",
+    "options": [
+      "3",
+      "5",
+      "7",
       "9"
     ],
-    "answer": "11"
+    "answer": "9",
+    "hint": "Ask yourself: 7 multiplied by what number equals 63?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 11?",
+    "category": "Math Challenge",
+    "prompt": "What is 70 ÷ 7?",
     "options": [
-      "12",
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 7 multiplied by what number equals 70?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 77 ÷ 7?",
+    "options": [
       "9",
-      "10",
-      "11"
-    ],
-    "answer": "12"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 12?",
-    "options": [
-      "10",
       "11",
-      "12",
-      "13"
+      "5",
+      "7"
     ],
-    "answer": "13"
+    "answer": "11",
+    "hint": "Ask yourself: 7 multiplied by what number equals 77?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 13?",
+    "category": "Math Challenge",
+    "prompt": "What is 84 ÷ 7?",
     "options": [
       "12",
-      "13",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12",
+    "hint": "Ask yourself: 7 multiplied by what number equals 84?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 91 ÷ 7?",
+    "options": [
+      "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "answer": "13",
+    "hint": "Ask yourself: 7 multiplied by what number equals 91?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 98 ÷ 7?",
+    "options": [
+      "10",
+      "12",
       "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 7 multiplied by what number equals 98?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 105 ÷ 7?",
+    "options": [
+      "13",
+      "15",
+      "9",
       "11"
     ],
-    "answer": "14"
+    "answer": "15",
+    "hint": "Ask yourself: 7 multiplied by what number equals 105?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 14?",
+    "category": "Math Challenge",
+    "prompt": "What is 32 ÷ 8?",
     "options": [
-      "14",
-      "15",
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 8 multiplied by what number equals 32?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 40 ÷ 8?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "Ask yourself: 8 multiplied by what number equals 40?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 48 ÷ 8?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "2"
+    ],
+    "answer": "6",
+    "hint": "Ask yourself: 8 multiplied by what number equals 48?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 56 ÷ 8?",
+    "options": [
+      "9",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "7",
+    "hint": "Ask yourself: 8 multiplied by what number equals 56?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 64 ÷ 8?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 8 multiplied by what number equals 64?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 72 ÷ 8?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 8 multiplied by what number equals 72?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 80 ÷ 8?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 8 multiplied by what number equals 80?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 88 ÷ 8?",
+    "options": [
+      "9",
+      "11",
+      "5",
+      "7"
+    ],
+    "answer": "11",
+    "hint": "Ask yourself: 8 multiplied by what number equals 88?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 96 ÷ 8?",
+    "options": [
       "12",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12",
+    "hint": "Ask yourself: 8 multiplied by what number equals 96?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 104 ÷ 8?",
+    "options": [
+      "7",
+      "9",
+      "11",
       "13"
     ],
-    "answer": "15"
+    "answer": "13",
+    "hint": "Ask yourself: 8 multiplied by what number equals 104?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 15?",
+    "category": "Math Challenge",
+    "prompt": "What is 112 ÷ 8?",
     "options": [
-      "16",
+      "10",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 8 multiplied by what number equals 112?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 120 ÷ 8?",
+    "options": [
       "13",
-      "14",
-      "15"
-    ],
-    "answer": "16"
-  },
-  {
-    "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 16?",
-    "options": [
-      "14",
       "15",
-      "16",
-      "17"
+      "9",
+      "11"
     ],
-    "answer": "17"
+    "answer": "15",
+    "hint": "Ask yourself: 8 multiplied by what number equals 120?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 17?",
+    "category": "Math Challenge",
+    "prompt": "What is 36 ÷ 9?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "15"
+      "4",
+      "2",
+      "6",
+      "8"
     ],
-    "answer": "18"
+    "answer": "4",
+    "hint": "Ask yourself: 9 multiplied by what number equals 36?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 18?",
+    "category": "Math Challenge",
+    "prompt": "What is 45 ÷ 9?",
     "options": [
-      "18",
-      "19",
-      "16",
-      "17"
+      "3",
+      "7",
+      "9",
+      "5"
     ],
-    "answer": "19"
+    "answer": "5",
+    "hint": "Ask yourself: 9 multiplied by what number equals 45?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 19?",
+    "category": "Math Challenge",
+    "prompt": "What is 54 ÷ 9?",
     "options": [
-      "20",
-      "17",
-      "18",
-      "19"
+      "4",
+      "8",
+      "6",
+      "2"
     ],
-    "answer": "20"
+    "answer": "6",
+    "hint": "Ask yourself: 9 multiplied by what number equals 54?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 20?",
+    "category": "Math Challenge",
+    "prompt": "What is 63 ÷ 9?",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "9",
+      "7",
+      "3",
+      "5"
     ],
-    "answer": "21"
+    "answer": "7",
+    "hint": "Ask yourself: 9 multiplied by what number equals 63?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 21?",
+    "category": "Math Challenge",
+    "prompt": "What is 72 ÷ 9?",
     "options": [
-      "20",
-      "21",
-      "22",
-      "19"
+      "8",
+      "2",
+      "4",
+      "6"
     ],
-    "answer": "22"
+    "answer": "8",
+    "hint": "Ask yourself: 9 multiplied by what number equals 72?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 22?",
+    "category": "Math Challenge",
+    "prompt": "What is 81 ÷ 9?",
     "options": [
-      "22",
-      "23",
-      "20",
-      "21"
+      "3",
+      "5",
+      "7",
+      "9"
     ],
-    "answer": "23"
+    "answer": "9",
+    "hint": "Ask yourself: 9 multiplied by what number equals 81?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 23?",
+    "category": "Math Challenge",
+    "prompt": "What is 90 ÷ 9?",
     "options": [
-      "24",
-      "21",
-      "22",
-      "23"
+      "6",
+      "8",
+      "10",
+      "4"
     ],
-    "answer": "24"
+    "answer": "10",
+    "hint": "Ask yourself: 9 multiplied by what number equals 90?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 24?",
+    "category": "Math Challenge",
+    "prompt": "What is 99 ÷ 9?",
     "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+      "9",
+      "11",
+      "5",
+      "7"
     ],
-    "answer": "25"
+    "answer": "11",
+    "hint": "Ask yourself: 9 multiplied by what number equals 99?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 25?",
+    "category": "Math Challenge",
+    "prompt": "What is 108 ÷ 9?",
     "options": [
-      "24",
-      "25",
-      "26",
-      "23"
+      "12",
+      "6",
+      "8",
+      "10"
     ],
-    "answer": "26"
+    "answer": "12",
+    "hint": "Ask yourself: 9 multiplied by what number equals 108?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 26?",
+    "category": "Math Challenge",
+    "prompt": "What is 117 ÷ 9?",
     "options": [
-      "26",
-      "27",
-      "24",
-      "25"
+      "7",
+      "9",
+      "11",
+      "13"
     ],
-    "answer": "27"
+    "answer": "13",
+    "hint": "Ask yourself: 9 multiplied by what number equals 117?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 27?",
+    "category": "Math Challenge",
+    "prompt": "What is 126 ÷ 9?",
     "options": [
-      "28",
-      "25",
-      "26",
-      "27"
+      "10",
+      "12",
+      "14",
+      "8"
     ],
-    "answer": "28"
+    "answer": "14",
+    "hint": "Ask yourself: 9 multiplied by what number equals 126?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 28?",
+    "category": "Math Challenge",
+    "prompt": "What is 135 ÷ 9?",
     "options": [
-      "26",
-      "27",
-      "28",
-      "29"
+      "13",
+      "15",
+      "9",
+      "11"
     ],
-    "answer": "29"
+    "answer": "15",
+    "hint": "Ask yourself: 9 multiplied by what number equals 135?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 29?",
+    "category": "Math Challenge",
+    "prompt": "What is 40 ÷ 10?",
     "options": [
-      "28",
-      "29",
-      "30",
-      "27"
+      "4",
+      "2",
+      "6",
+      "8"
     ],
-    "answer": "30"
+    "answer": "4",
+    "hint": "Ask yourself: 10 multiplied by what number equals 40?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 30?",
+    "category": "Math Challenge",
+    "prompt": "What is 50 ÷ 10?",
     "options": [
-      "30",
-      "31",
-      "28",
-      "29"
+      "3",
+      "7",
+      "9",
+      "5"
     ],
-    "answer": "31"
+    "answer": "5",
+    "hint": "Ask yourself: 10 multiplied by what number equals 50?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 31?",
+    "category": "Math Challenge",
+    "prompt": "What is 60 ÷ 10?",
     "options": [
-      "32",
-      "29",
-      "30",
-      "31"
+      "4",
+      "8",
+      "6",
+      "2"
     ],
-    "answer": "32"
+    "answer": "6",
+    "hint": "Ask yourself: 10 multiplied by what number equals 60?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 32?",
+    "category": "Math Challenge",
+    "prompt": "What is 70 ÷ 10?",
     "options": [
-      "30",
-      "31",
-      "32",
-      "33"
+      "9",
+      "7",
+      "3",
+      "5"
     ],
-    "answer": "33"
+    "answer": "7",
+    "hint": "Ask yourself: 10 multiplied by what number equals 70?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 33?",
+    "category": "Math Challenge",
+    "prompt": "What is 80 ÷ 10?",
     "options": [
-      "32",
-      "33",
-      "34",
-      "31"
+      "8",
+      "2",
+      "4",
+      "6"
     ],
-    "answer": "34"
+    "answer": "8",
+    "hint": "Ask yourself: 10 multiplied by what number equals 80?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 34?",
+    "category": "Math Challenge",
+    "prompt": "What is 90 ÷ 10?",
     "options": [
-      "34",
-      "35",
-      "32",
-      "33"
+      "3",
+      "5",
+      "7",
+      "9"
     ],
-    "answer": "35"
+    "answer": "9",
+    "hint": "Ask yourself: 10 multiplied by what number equals 90?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 35?",
+    "category": "Math Challenge",
+    "prompt": "What is 100 ÷ 10?",
     "options": [
-      "36",
-      "33",
-      "34",
-      "35"
+      "6",
+      "8",
+      "10",
+      "4"
     ],
-    "answer": "36"
+    "answer": "10",
+    "hint": "Ask yourself: 10 multiplied by what number equals 100?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 36?",
+    "category": "Math Challenge",
+    "prompt": "What is 110 ÷ 10?",
     "options": [
-      "34",
-      "35",
-      "36",
-      "37"
+      "9",
+      "11",
+      "5",
+      "7"
     ],
-    "answer": "37"
+    "answer": "11",
+    "hint": "Ask yourself: 10 multiplied by what number equals 110?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 37?",
+    "category": "Math Challenge",
+    "prompt": "What is 120 ÷ 10?",
     "options": [
-      "36",
-      "37",
-      "38",
-      "35"
+      "12",
+      "6",
+      "8",
+      "10"
     ],
-    "answer": "38"
+    "answer": "12",
+    "hint": "Ask yourself: 10 multiplied by what number equals 120?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 38?",
+    "category": "Math Challenge",
+    "prompt": "What is 130 ÷ 10?",
     "options": [
-      "38",
-      "39",
-      "36",
-      "37"
+      "7",
+      "9",
+      "11",
+      "13"
     ],
-    "answer": "39"
+    "answer": "13",
+    "hint": "Ask yourself: 10 multiplied by what number equals 130?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 39?",
+    "category": "Math Challenge",
+    "prompt": "What is 140 ÷ 10?",
     "options": [
-      "40",
-      "37",
-      "38",
-      "39"
+      "10",
+      "12",
+      "14",
+      "8"
     ],
-    "answer": "40"
+    "answer": "14",
+    "hint": "Ask yourself: 10 multiplied by what number equals 140?"
   },
   {
     "type": "mcq",
-    "category": "Junior Math",
-    "prompt": "Which number comes right after 40?",
+    "category": "Math Challenge",
+    "prompt": "What is 150 ÷ 10?",
     "options": [
-      "38",
-      "39",
-      "40",
-      "41"
+      "13",
+      "15",
+      "9",
+      "11"
     ],
-    "answer": "41"
+    "answer": "15",
+    "hint": "Ask yourself: 10 multiplied by what number equals 150?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 44 ÷ 11?",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 11 multiplied by what number equals 44?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 55 ÷ 11?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "Ask yourself: 11 multiplied by what number equals 55?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 66 ÷ 11?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "2"
+    ],
+    "answer": "6",
+    "hint": "Ask yourself: 11 multiplied by what number equals 66?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 77 ÷ 11?",
+    "options": [
+      "9",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "7",
+    "hint": "Ask yourself: 11 multiplied by what number equals 77?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 88 ÷ 11?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 11 multiplied by what number equals 88?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 99 ÷ 11?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 11 multiplied by what number equals 99?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 110 ÷ 11?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 11 multiplied by what number equals 110?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 121 ÷ 11?",
+    "options": [
+      "9",
+      "11",
+      "5",
+      "7"
+    ],
+    "answer": "11",
+    "hint": "Ask yourself: 11 multiplied by what number equals 121?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 132 ÷ 11?",
+    "options": [
+      "12",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12",
+    "hint": "Ask yourself: 11 multiplied by what number equals 132?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 143 ÷ 11?",
+    "options": [
+      "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "answer": "13",
+    "hint": "Ask yourself: 11 multiplied by what number equals 143?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 154 ÷ 11?",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 11 multiplied by what number equals 154?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 165 ÷ 11?",
+    "options": [
+      "13",
+      "15",
+      "9",
+      "11"
+    ],
+    "answer": "15",
+    "hint": "Ask yourself: 11 multiplied by what number equals 165?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 48 ÷ 12?",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 12 multiplied by what number equals 48?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 60 ÷ 12?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "Ask yourself: 12 multiplied by what number equals 60?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 72 ÷ 12?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "2"
+    ],
+    "answer": "6",
+    "hint": "Ask yourself: 12 multiplied by what number equals 72?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 84 ÷ 12?",
+    "options": [
+      "9",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "7",
+    "hint": "Ask yourself: 12 multiplied by what number equals 84?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 96 ÷ 12?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 12 multiplied by what number equals 96?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 108 ÷ 12?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 12 multiplied by what number equals 108?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 120 ÷ 12?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 12 multiplied by what number equals 120?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 132 ÷ 12?",
+    "options": [
+      "9",
+      "11",
+      "5",
+      "7"
+    ],
+    "answer": "11",
+    "hint": "Ask yourself: 12 multiplied by what number equals 132?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 144 ÷ 12?",
+    "options": [
+      "12",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12",
+    "hint": "Ask yourself: 12 multiplied by what number equals 144?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 156 ÷ 12?",
+    "options": [
+      "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "answer": "13",
+    "hint": "Ask yourself: 12 multiplied by what number equals 156?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 168 ÷ 12?",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": "14",
+    "hint": "Ask yourself: 12 multiplied by what number equals 168?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 180 ÷ 12?",
+    "options": [
+      "13",
+      "15",
+      "9",
+      "11"
+    ],
+    "answer": "15",
+    "hint": "Ask yourself: 12 multiplied by what number equals 180?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 52 ÷ 13?",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4",
+    "hint": "Ask yourself: 13 multiplied by what number equals 52?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 65 ÷ 13?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "Ask yourself: 13 multiplied by what number equals 65?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 78 ÷ 13?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "2"
+    ],
+    "answer": "6",
+    "hint": "Ask yourself: 13 multiplied by what number equals 78?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 91 ÷ 13?",
+    "options": [
+      "9",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "7",
+    "hint": "Ask yourself: 13 multiplied by what number equals 91?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 104 ÷ 13?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": "8",
+    "hint": "Ask yourself: 13 multiplied by what number equals 104?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 117 ÷ 13?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "9",
+    "hint": "Ask yourself: 13 multiplied by what number equals 117?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is 130 ÷ 13?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "answer": "10",
+    "hint": "Ask yourself: 13 multiplied by what number equals 130?"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 5 cm and width 3 cm?",
+    "options": [
+      "16 cm",
+      "10 cm",
+      "12 cm",
+      "14 cm"
+    ],
+    "answer": "16 cm",
+    "hint": "Add length + width (5 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 5 cm and width 4 cm?",
+    "options": [
+      "14 cm",
+      "16 cm",
+      "18 cm",
+      "12 cm"
+    ],
+    "answer": "18 cm",
+    "hint": "Add length + width (5 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 6 cm and width 3 cm?",
+    "options": [
+      "14 cm",
+      "16 cm",
+      "18 cm",
+      "12 cm"
+    ],
+    "answer": "18 cm",
+    "hint": "Add length + width (6 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 6 cm and width 4 cm?",
+    "options": [
+      "20 cm",
+      "14 cm",
+      "16 cm",
+      "18 cm"
+    ],
+    "answer": "20 cm",
+    "hint": "Add length + width (6 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 6 cm and width 5 cm?",
+    "options": [
+      "18 cm",
+      "20 cm",
+      "22 cm",
+      "16 cm"
+    ],
+    "answer": "22 cm",
+    "hint": "Add length + width (6 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 7 cm and width 3 cm?",
+    "options": [
+      "20 cm",
+      "14 cm",
+      "16 cm",
+      "18 cm"
+    ],
+    "answer": "20 cm",
+    "hint": "Add length + width (7 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 7 cm and width 4 cm?",
+    "options": [
+      "18 cm",
+      "20 cm",
+      "22 cm",
+      "16 cm"
+    ],
+    "answer": "22 cm",
+    "hint": "Add length + width (7 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 7 cm and width 5 cm?",
+    "options": [
+      "24 cm",
+      "18 cm",
+      "20 cm",
+      "22 cm"
+    ],
+    "answer": "24 cm",
+    "hint": "Add length + width (7 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 7 cm and width 6 cm?",
+    "options": [
+      "22 cm",
+      "24 cm",
+      "26 cm",
+      "20 cm"
+    ],
+    "answer": "26 cm",
+    "hint": "Add length + width (7 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 8 cm and width 3 cm?",
+    "options": [
+      "18 cm",
+      "20 cm",
+      "22 cm",
+      "16 cm"
+    ],
+    "answer": "22 cm",
+    "hint": "Add length + width (8 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 8 cm and width 4 cm?",
+    "options": [
+      "24 cm",
+      "18 cm",
+      "20 cm",
+      "22 cm"
+    ],
+    "answer": "24 cm",
+    "hint": "Add length + width (8 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 8 cm and width 5 cm?",
+    "options": [
+      "22 cm",
+      "24 cm",
+      "26 cm",
+      "20 cm"
+    ],
+    "answer": "26 cm",
+    "hint": "Add length + width (8 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 8 cm and width 6 cm?",
+    "options": [
+      "28 cm",
+      "22 cm",
+      "24 cm",
+      "26 cm"
+    ],
+    "answer": "28 cm",
+    "hint": "Add length + width (8 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 8 cm and width 7 cm?",
+    "options": [
+      "26 cm",
+      "28 cm",
+      "30 cm",
+      "24 cm"
+    ],
+    "answer": "30 cm",
+    "hint": "Add length + width (8 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 9 cm and width 3 cm?",
+    "options": [
+      "24 cm",
+      "18 cm",
+      "20 cm",
+      "22 cm"
+    ],
+    "answer": "24 cm",
+    "hint": "Add length + width (9 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 9 cm and width 4 cm?",
+    "options": [
+      "22 cm",
+      "24 cm",
+      "26 cm",
+      "20 cm"
+    ],
+    "answer": "26 cm",
+    "hint": "Add length + width (9 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 9 cm and width 5 cm?",
+    "options": [
+      "28 cm",
+      "22 cm",
+      "24 cm",
+      "26 cm"
+    ],
+    "answer": "28 cm",
+    "hint": "Add length + width (9 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 9 cm and width 6 cm?",
+    "options": [
+      "26 cm",
+      "28 cm",
+      "30 cm",
+      "24 cm"
+    ],
+    "answer": "30 cm",
+    "hint": "Add length + width (9 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 9 cm and width 7 cm?",
+    "options": [
+      "32 cm",
+      "26 cm",
+      "28 cm",
+      "30 cm"
+    ],
+    "answer": "32 cm",
+    "hint": "Add length + width (9 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 9 cm and width 8 cm?",
+    "options": [
+      "30 cm",
+      "32 cm",
+      "34 cm",
+      "28 cm"
+    ],
+    "answer": "34 cm",
+    "hint": "Add length + width (9 + 8), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 3 cm?",
+    "options": [
+      "22 cm",
+      "24 cm",
+      "26 cm",
+      "20 cm"
+    ],
+    "answer": "26 cm",
+    "hint": "Add length + width (10 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 4 cm?",
+    "options": [
+      "28 cm",
+      "22 cm",
+      "24 cm",
+      "26 cm"
+    ],
+    "answer": "28 cm",
+    "hint": "Add length + width (10 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 5 cm?",
+    "options": [
+      "26 cm",
+      "28 cm",
+      "30 cm",
+      "24 cm"
+    ],
+    "answer": "30 cm",
+    "hint": "Add length + width (10 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 6 cm?",
+    "options": [
+      "32 cm",
+      "26 cm",
+      "28 cm",
+      "30 cm"
+    ],
+    "answer": "32 cm",
+    "hint": "Add length + width (10 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 7 cm?",
+    "options": [
+      "30 cm",
+      "32 cm",
+      "34 cm",
+      "28 cm"
+    ],
+    "answer": "34 cm",
+    "hint": "Add length + width (10 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 8 cm?",
+    "options": [
+      "36 cm",
+      "30 cm",
+      "32 cm",
+      "34 cm"
+    ],
+    "answer": "36 cm",
+    "hint": "Add length + width (10 + 8), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 10 cm and width 9 cm?",
+    "options": [
+      "34 cm",
+      "36 cm",
+      "38 cm",
+      "32 cm"
+    ],
+    "answer": "38 cm",
+    "hint": "Add length + width (10 + 9), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 3 cm?",
+    "options": [
+      "28 cm",
+      "22 cm",
+      "24 cm",
+      "26 cm"
+    ],
+    "answer": "28 cm",
+    "hint": "Add length + width (11 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 4 cm?",
+    "options": [
+      "26 cm",
+      "28 cm",
+      "30 cm",
+      "24 cm"
+    ],
+    "answer": "30 cm",
+    "hint": "Add length + width (11 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 5 cm?",
+    "options": [
+      "32 cm",
+      "26 cm",
+      "28 cm",
+      "30 cm"
+    ],
+    "answer": "32 cm",
+    "hint": "Add length + width (11 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 6 cm?",
+    "options": [
+      "30 cm",
+      "32 cm",
+      "34 cm",
+      "28 cm"
+    ],
+    "answer": "34 cm",
+    "hint": "Add length + width (11 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 7 cm?",
+    "options": [
+      "36 cm",
+      "30 cm",
+      "32 cm",
+      "34 cm"
+    ],
+    "answer": "36 cm",
+    "hint": "Add length + width (11 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 8 cm?",
+    "options": [
+      "34 cm",
+      "36 cm",
+      "38 cm",
+      "32 cm"
+    ],
+    "answer": "38 cm",
+    "hint": "Add length + width (11 + 8), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 11 cm and width 9 cm?",
+    "options": [
+      "40 cm",
+      "34 cm",
+      "36 cm",
+      "38 cm"
+    ],
+    "answer": "40 cm",
+    "hint": "Add length + width (11 + 9), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 3 cm?",
+    "options": [
+      "26 cm",
+      "28 cm",
+      "30 cm",
+      "24 cm"
+    ],
+    "answer": "30 cm",
+    "hint": "Add length + width (12 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 4 cm?",
+    "options": [
+      "32 cm",
+      "26 cm",
+      "28 cm",
+      "30 cm"
+    ],
+    "answer": "32 cm",
+    "hint": "Add length + width (12 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 5 cm?",
+    "options": [
+      "30 cm",
+      "32 cm",
+      "34 cm",
+      "28 cm"
+    ],
+    "answer": "34 cm",
+    "hint": "Add length + width (12 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 6 cm?",
+    "options": [
+      "36 cm",
+      "30 cm",
+      "32 cm",
+      "34 cm"
+    ],
+    "answer": "36 cm",
+    "hint": "Add length + width (12 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 7 cm?",
+    "options": [
+      "34 cm",
+      "36 cm",
+      "38 cm",
+      "32 cm"
+    ],
+    "answer": "38 cm",
+    "hint": "Add length + width (12 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 8 cm?",
+    "options": [
+      "40 cm",
+      "34 cm",
+      "36 cm",
+      "38 cm"
+    ],
+    "answer": "40 cm",
+    "hint": "Add length + width (12 + 8), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 12 cm and width 9 cm?",
+    "options": [
+      "38 cm",
+      "40 cm",
+      "42 cm",
+      "36 cm"
+    ],
+    "answer": "42 cm",
+    "hint": "Add length + width (12 + 9), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 3 cm?",
+    "options": [
+      "32 cm",
+      "26 cm",
+      "28 cm",
+      "30 cm"
+    ],
+    "answer": "32 cm",
+    "hint": "Add length + width (13 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 4 cm?",
+    "options": [
+      "30 cm",
+      "32 cm",
+      "34 cm",
+      "28 cm"
+    ],
+    "answer": "34 cm",
+    "hint": "Add length + width (13 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 5 cm?",
+    "options": [
+      "36 cm",
+      "30 cm",
+      "32 cm",
+      "34 cm"
+    ],
+    "answer": "36 cm",
+    "hint": "Add length + width (13 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 6 cm?",
+    "options": [
+      "34 cm",
+      "36 cm",
+      "38 cm",
+      "32 cm"
+    ],
+    "answer": "38 cm",
+    "hint": "Add length + width (13 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 7 cm?",
+    "options": [
+      "40 cm",
+      "34 cm",
+      "36 cm",
+      "38 cm"
+    ],
+    "answer": "40 cm",
+    "hint": "Add length + width (13 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 8 cm?",
+    "options": [
+      "38 cm",
+      "40 cm",
+      "42 cm",
+      "36 cm"
+    ],
+    "answer": "42 cm",
+    "hint": "Add length + width (13 + 8), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 13 cm and width 9 cm?",
+    "options": [
+      "44 cm",
+      "38 cm",
+      "40 cm",
+      "42 cm"
+    ],
+    "answer": "44 cm",
+    "hint": "Add length + width (13 + 9), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 3 cm?",
+    "options": [
+      "30 cm",
+      "32 cm",
+      "34 cm",
+      "28 cm"
+    ],
+    "answer": "34 cm",
+    "hint": "Add length + width (14 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 4 cm?",
+    "options": [
+      "36 cm",
+      "30 cm",
+      "32 cm",
+      "34 cm"
+    ],
+    "answer": "36 cm",
+    "hint": "Add length + width (14 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 5 cm?",
+    "options": [
+      "34 cm",
+      "36 cm",
+      "38 cm",
+      "32 cm"
+    ],
+    "answer": "38 cm",
+    "hint": "Add length + width (14 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 6 cm?",
+    "options": [
+      "40 cm",
+      "34 cm",
+      "36 cm",
+      "38 cm"
+    ],
+    "answer": "40 cm",
+    "hint": "Add length + width (14 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 7 cm?",
+    "options": [
+      "38 cm",
+      "40 cm",
+      "42 cm",
+      "36 cm"
+    ],
+    "answer": "42 cm",
+    "hint": "Add length + width (14 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 8 cm?",
+    "options": [
+      "44 cm",
+      "38 cm",
+      "40 cm",
+      "42 cm"
+    ],
+    "answer": "44 cm",
+    "hint": "Add length + width (14 + 8), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 14 cm and width 9 cm?",
+    "options": [
+      "42 cm",
+      "44 cm",
+      "46 cm",
+      "40 cm"
+    ],
+    "answer": "46 cm",
+    "hint": "Add length + width (14 + 9), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 15 cm and width 3 cm?",
+    "options": [
+      "36 cm",
+      "30 cm",
+      "32 cm",
+      "34 cm"
+    ],
+    "answer": "36 cm",
+    "hint": "Add length + width (15 + 3), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 15 cm and width 4 cm?",
+    "options": [
+      "34 cm",
+      "36 cm",
+      "38 cm",
+      "32 cm"
+    ],
+    "answer": "38 cm",
+    "hint": "Add length + width (15 + 4), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 15 cm and width 5 cm?",
+    "options": [
+      "40 cm",
+      "34 cm",
+      "36 cm",
+      "38 cm"
+    ],
+    "answer": "40 cm",
+    "hint": "Add length + width (15 + 5), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 15 cm and width 6 cm?",
+    "options": [
+      "38 cm",
+      "40 cm",
+      "42 cm",
+      "36 cm"
+    ],
+    "answer": "42 cm",
+    "hint": "Add length + width (15 + 6), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the perimeter of a rectangle with length 15 cm and width 7 cm?",
+    "options": [
+      "44 cm",
+      "38 cm",
+      "40 cm",
+      "42 cm"
+    ],
+    "answer": "44 cm",
+    "hint": "Add length + width (15 + 7), then multiply by 2!"
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 4 m wide?",
+    "options": [
+      "16 sq m",
+      "10 sq m",
+      "12 sq m",
+      "14 sq m"
+    ],
+    "answer": "16 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 5 m wide?",
+    "options": [
+      "20 sq m",
+      "14 sq m",
+      "16 sq m",
+      "18 sq m"
+    ],
+    "answer": "20 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 6 m wide?",
+    "options": [
+      "24 sq m",
+      "18 sq m",
+      "20 sq m",
+      "22 sq m"
+    ],
+    "answer": "24 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 7 m wide?",
+    "options": [
+      "28 sq m",
+      "22 sq m",
+      "24 sq m",
+      "26 sq m"
+    ],
+    "answer": "28 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 8 m wide?",
+    "options": [
+      "32 sq m",
+      "26 sq m",
+      "28 sq m",
+      "30 sq m"
+    ],
+    "answer": "32 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 9 m wide?",
+    "options": [
+      "36 sq m",
+      "30 sq m",
+      "32 sq m",
+      "34 sq m"
+    ],
+    "answer": "36 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 9)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 10 m wide?",
+    "options": [
+      "40 sq m",
+      "34 sq m",
+      "36 sq m",
+      "38 sq m"
+    ],
+    "answer": "40 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 10)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 11 m wide?",
+    "options": [
+      "44 sq m",
+      "38 sq m",
+      "40 sq m",
+      "42 sq m"
+    ],
+    "answer": "44 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 11)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 4 m long and 12 m wide?",
+    "options": [
+      "48 sq m",
+      "42 sq m",
+      "44 sq m",
+      "46 sq m"
+    ],
+    "answer": "48 sq m",
+    "hint": "Area of a rectangle = length × width (4 × 12)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 4 m wide?",
+    "options": [
+      "20 sq m",
+      "14 sq m",
+      "16 sq m",
+      "18 sq m"
+    ],
+    "answer": "20 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 5 m wide?",
+    "options": [
+      "19 sq m",
+      "21 sq m",
+      "23 sq m",
+      "25 sq m"
+    ],
+    "answer": "25 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 6 m wide?",
+    "options": [
+      "26 sq m",
+      "28 sq m",
+      "30 sq m",
+      "24 sq m"
+    ],
+    "answer": "30 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 7 m wide?",
+    "options": [
+      "33 sq m",
+      "35 sq m",
+      "29 sq m",
+      "31 sq m"
+    ],
+    "answer": "35 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 8 m wide?",
+    "options": [
+      "40 sq m",
+      "34 sq m",
+      "36 sq m",
+      "38 sq m"
+    ],
+    "answer": "40 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 9 m wide?",
+    "options": [
+      "39 sq m",
+      "41 sq m",
+      "43 sq m",
+      "45 sq m"
+    ],
+    "answer": "45 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 9)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 10 m wide?",
+    "options": [
+      "46 sq m",
+      "48 sq m",
+      "50 sq m",
+      "44 sq m"
+    ],
+    "answer": "50 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 10)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 11 m wide?",
+    "options": [
+      "53 sq m",
+      "55 sq m",
+      "49 sq m",
+      "51 sq m"
+    ],
+    "answer": "55 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 11)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 5 m long and 12 m wide?",
+    "options": [
+      "60 sq m",
+      "54 sq m",
+      "56 sq m",
+      "58 sq m"
+    ],
+    "answer": "60 sq m",
+    "hint": "Area of a rectangle = length × width (5 × 12)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 4 m wide?",
+    "options": [
+      "24 sq m",
+      "18 sq m",
+      "20 sq m",
+      "22 sq m"
+    ],
+    "answer": "24 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 5 m wide?",
+    "options": [
+      "26 sq m",
+      "28 sq m",
+      "30 sq m",
+      "24 sq m"
+    ],
+    "answer": "30 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 6 m wide?",
+    "options": [
+      "36 sq m",
+      "30 sq m",
+      "32 sq m",
+      "34 sq m"
+    ],
+    "answer": "36 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 7 m wide?",
+    "options": [
+      "38 sq m",
+      "40 sq m",
+      "42 sq m",
+      "36 sq m"
+    ],
+    "answer": "42 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 8 m wide?",
+    "options": [
+      "48 sq m",
+      "42 sq m",
+      "44 sq m",
+      "46 sq m"
+    ],
+    "answer": "48 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 9 m wide?",
+    "options": [
+      "50 sq m",
+      "52 sq m",
+      "54 sq m",
+      "48 sq m"
+    ],
+    "answer": "54 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 9)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 10 m wide?",
+    "options": [
+      "60 sq m",
+      "54 sq m",
+      "56 sq m",
+      "58 sq m"
+    ],
+    "answer": "60 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 10)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 11 m wide?",
+    "options": [
+      "62 sq m",
+      "64 sq m",
+      "66 sq m",
+      "60 sq m"
+    ],
+    "answer": "66 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 11)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 6 m long and 12 m wide?",
+    "options": [
+      "72 sq m",
+      "66 sq m",
+      "68 sq m",
+      "70 sq m"
+    ],
+    "answer": "72 sq m",
+    "hint": "Area of a rectangle = length × width (6 × 12)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 4 m wide?",
+    "options": [
+      "28 sq m",
+      "22 sq m",
+      "24 sq m",
+      "26 sq m"
+    ],
+    "answer": "28 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 5 m wide?",
+    "options": [
+      "33 sq m",
+      "35 sq m",
+      "29 sq m",
+      "31 sq m"
+    ],
+    "answer": "35 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 6 m wide?",
+    "options": [
+      "38 sq m",
+      "40 sq m",
+      "42 sq m",
+      "36 sq m"
+    ],
+    "answer": "42 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 7 m wide?",
+    "options": [
+      "43 sq m",
+      "45 sq m",
+      "47 sq m",
+      "49 sq m"
+    ],
+    "answer": "49 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 8 m wide?",
+    "options": [
+      "56 sq m",
+      "50 sq m",
+      "52 sq m",
+      "54 sq m"
+    ],
+    "answer": "56 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 9 m wide?",
+    "options": [
+      "61 sq m",
+      "63 sq m",
+      "57 sq m",
+      "59 sq m"
+    ],
+    "answer": "63 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 9)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 10 m wide?",
+    "options": [
+      "66 sq m",
+      "68 sq m",
+      "70 sq m",
+      "64 sq m"
+    ],
+    "answer": "70 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 10)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 11 m wide?",
+    "options": [
+      "71 sq m",
+      "73 sq m",
+      "75 sq m",
+      "77 sq m"
+    ],
+    "answer": "77 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 11)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 7 m long and 12 m wide?",
+    "options": [
+      "84 sq m",
+      "78 sq m",
+      "80 sq m",
+      "82 sq m"
+    ],
+    "answer": "84 sq m",
+    "hint": "Area of a rectangle = length × width (7 × 12)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 4 m wide?",
+    "options": [
+      "32 sq m",
+      "26 sq m",
+      "28 sq m",
+      "30 sq m"
+    ],
+    "answer": "32 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 5 m wide?",
+    "options": [
+      "40 sq m",
+      "34 sq m",
+      "36 sq m",
+      "38 sq m"
+    ],
+    "answer": "40 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 6 m wide?",
+    "options": [
+      "48 sq m",
+      "42 sq m",
+      "44 sq m",
+      "46 sq m"
+    ],
+    "answer": "48 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 7 m wide?",
+    "options": [
+      "56 sq m",
+      "50 sq m",
+      "52 sq m",
+      "54 sq m"
+    ],
+    "answer": "56 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 8 m wide?",
+    "options": [
+      "64 sq m",
+      "58 sq m",
+      "60 sq m",
+      "62 sq m"
+    ],
+    "answer": "64 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 9 m wide?",
+    "options": [
+      "72 sq m",
+      "66 sq m",
+      "68 sq m",
+      "70 sq m"
+    ],
+    "answer": "72 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 9)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 10 m wide?",
+    "options": [
+      "80 sq m",
+      "74 sq m",
+      "76 sq m",
+      "78 sq m"
+    ],
+    "answer": "80 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 10)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 11 m wide?",
+    "options": [
+      "88 sq m",
+      "82 sq m",
+      "84 sq m",
+      "86 sq m"
+    ],
+    "answer": "88 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 11)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 8 m long and 12 m wide?",
+    "options": [
+      "96 sq m",
+      "90 sq m",
+      "92 sq m",
+      "94 sq m"
+    ],
+    "answer": "96 sq m",
+    "hint": "Area of a rectangle = length × width (8 × 12)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 4 m wide?",
+    "options": [
+      "36 sq m",
+      "30 sq m",
+      "32 sq m",
+      "34 sq m"
+    ],
+    "answer": "36 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 5 m wide?",
+    "options": [
+      "39 sq m",
+      "41 sq m",
+      "43 sq m",
+      "45 sq m"
+    ],
+    "answer": "45 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 6 m wide?",
+    "options": [
+      "50 sq m",
+      "52 sq m",
+      "54 sq m",
+      "48 sq m"
+    ],
+    "answer": "54 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 7 m wide?",
+    "options": [
+      "61 sq m",
+      "63 sq m",
+      "57 sq m",
+      "59 sq m"
+    ],
+    "answer": "63 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 8 m wide?",
+    "options": [
+      "72 sq m",
+      "66 sq m",
+      "68 sq m",
+      "70 sq m"
+    ],
+    "answer": "72 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 9 m wide?",
+    "options": [
+      "75 sq m",
+      "77 sq m",
+      "79 sq m",
+      "81 sq m"
+    ],
+    "answer": "81 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 9)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 10 m wide?",
+    "options": [
+      "86 sq m",
+      "88 sq m",
+      "90 sq m",
+      "84 sq m"
+    ],
+    "answer": "90 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 10)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 11 m wide?",
+    "options": [
+      "97 sq m",
+      "99 sq m",
+      "93 sq m",
+      "95 sq m"
+    ],
+    "answer": "99 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 11)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 9 m long and 12 m wide?",
+    "options": [
+      "108 sq m",
+      "102 sq m",
+      "104 sq m",
+      "106 sq m"
+    ],
+    "answer": "108 sq m",
+    "hint": "Area of a rectangle = length × width (9 × 12)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 10 m long and 4 m wide?",
+    "options": [
+      "40 sq m",
+      "34 sq m",
+      "36 sq m",
+      "38 sq m"
+    ],
+    "answer": "40 sq m",
+    "hint": "Area of a rectangle = length × width (10 × 4)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 10 m long and 5 m wide?",
+    "options": [
+      "46 sq m",
+      "48 sq m",
+      "50 sq m",
+      "44 sq m"
+    ],
+    "answer": "50 sq m",
+    "hint": "Area of a rectangle = length × width (10 × 5)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 10 m long and 6 m wide?",
+    "options": [
+      "60 sq m",
+      "54 sq m",
+      "56 sq m",
+      "58 sq m"
+    ],
+    "answer": "60 sq m",
+    "hint": "Area of a rectangle = length × width (10 × 6)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 10 m long and 7 m wide?",
+    "options": [
+      "66 sq m",
+      "68 sq m",
+      "70 sq m",
+      "64 sq m"
+    ],
+    "answer": "70 sq m",
+    "hint": "Area of a rectangle = length × width (10 × 7)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 10 m long and 8 m wide?",
+    "options": [
+      "80 sq m",
+      "74 sq m",
+      "76 sq m",
+      "78 sq m"
+    ],
+    "answer": "80 sq m",
+    "hint": "Area of a rectangle = length × width (10 × 8)."
+  },
+  {
+    "type": "mcq",
+    "category": "Math Challenge",
+    "prompt": "What is the area of a rectangle 10 m long and 9 m wide?",
+    "options": [
+      "86 sq m",
+      "88 sq m",
+      "90 sq m",
+      "84 sq m"
+    ],
+    "answer": "90 sq m",
+    "hint": "Area of a rectangle = length × width (10 × 9)."
   }
 ],
   senior: [
