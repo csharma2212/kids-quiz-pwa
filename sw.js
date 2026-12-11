@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kids-quiz-v9';
+const CACHE_NAME = 'kids-quiz-v10';
 const VIDEO_CACHE = 'kids-quiz-videos-v1';
 const ASSETS_TO_CACHE = [
   './',
