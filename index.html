@@ -514,13 +514,13 @@
         <p style="color: #4a5568; font-size: clamp(0.9rem, 2.2vmin, 1.1rem);">Choose your age tier to begin playing:</p>
         
         <div class="tier-selector">
-          <div class="tier-btn active" id="tier-junior" onclick="selectTier('junior')">
-            <h3>🐥 Explorers</h3>
-            <p>Ages 4 – 6</p>
-          </div>
-          <div class="tier-btn" id="tier-senior" onclick="selectTier('senior')">
+          <div class="tier-btn active" id="tier-senior" onclick="selectTier('senior')">
             <h3>🚀 Champs</h3>
-            <p>2nd Std · Comprehension</p>
+            <p>Standard 2 and 3</p>
+          </div>
+          <div class="tier-btn" id="tier-junior" onclick="selectTier('junior')">
+            <h3>🐥 Explorers</h3>
+            <p>Standard above 3</p>
           </div>
         </div>
 
@@ -697,7 +697,7 @@
     const batchState = loadBatchState();
     saveBatchState();
 
-    let currentTier = 'junior';
+    let currentTier = 'senior';
     let questionList = [];
     let currentIndex = 0;
     let score = 0;
