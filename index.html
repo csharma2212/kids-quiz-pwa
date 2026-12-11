@@ -550,29 +550,75 @@
     const videoBlobUrls = new Map();
     const videoPreloadInFlight = new Set();
 
-    function loadVideoManifest() {
-      return fetch('./videos.json')
+    const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v)$/i;
+    const VIDEO_CACHE_KEY = 'kidsQuizVideoListV1';
+
+    function getGitHubRepo() {
+      const host = window.location.hostname || '';
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const repo = parts[0] || owner + '.github.io';
+        return { owner, repo };
+      }
+      return { owner: 'csharma2212', repo: 'kids-quiz-pwa' };
+    }
+
+    function applyVideoLists(correctList, incorrectList) {
+      CORRECT_VIDEOS = Array.isArray(correctList) ? correctList : [];
+      INCORRECT_VIDEOS = Array.isArray(incorrectList) ? incorrectList : [];
+      correctPool = [...CORRECT_VIDEOS];
+      incorrectPool = [...INCORRECT_VIDEOS];
+      nextCorrectSrc = null;
+      nextIncorrectSrc = null;
+      if (questionList.length > 0 && currentIndex < questionList.length) {
+        prepareNextVideos();
+      }
+    }
+
+    function fetchFolderVideos(owner, repo, folder) {
+      const url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + folder;
+      return fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(data => {
-          CORRECT_VIDEOS = Array.isArray(data.correct) ? data.correct : [];
-          INCORRECT_VIDEOS = Array.isArray(data.incorrect) ? data.incorrect : [];
-          correctPool = [...CORRECT_VIDEOS];
-          incorrectPool = [...INCORRECT_VIDEOS];
-          nextCorrectSrc = null;
-          nextIncorrectSrc = null;
-          if (questionList.length > 0 && currentIndex < questionList.length) {
-            prepareNextVideos();
-          }
-        })
-        .catch(err => {
-          console.warn('Could not load videos.json:', err);
+        .then(items => {
+          if (!Array.isArray(items)) return [];
+          return items
+            .filter(item => item.type === 'file' && VIDEO_EXT_RE.test(item.name))
+            .map(item => item.path);
         });
     }
 
-    loadVideoManifest();
+    function discoverVideosAtRuntime() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(VIDEO_CACHE_KEY) || 'null');
+        if (cached && (cached.correct?.length || cached.incorrect?.length)) {
+          applyVideoLists(cached.correct, cached.incorrect);
+        }
+      } catch (_) {}
+
+      const { owner, repo } = getGitHubRepo();
+      return Promise.all([
+        fetchFolderVideos(owner, repo, 'correct'),
+        fetchFolderVideos(owner, repo, 'incorrect')
+      ])
+        .then(([correctList, incorrectList]) => {
+          applyVideoLists(correctList, incorrectList);
+          try {
+            localStorage.setItem(VIDEO_CACHE_KEY, JSON.stringify({
+              correct: correctList,
+              incorrect: incorrectList
+            }));
+          } catch (_) {}
+        })
+        .catch(err => {
+          console.warn('Could not list video folders at runtime:', err);
+        });
+    }
+
+    discoverVideosAtRuntime();
 
     function getRandomVideo(pool, original) {
       if (pool.length === 0) {

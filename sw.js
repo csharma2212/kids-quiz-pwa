@@ -1,10 +1,9 @@
-const CACHE_NAME = 'kids-quiz-v6';
+const CACHE_NAME = 'kids-quiz-v7';
 const VIDEO_CACHE = 'kids-quiz-videos-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './questions.js',
-  './videos.json',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -53,7 +52,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (event.request.mode === 'navigate' || event.request.url.endsWith('/videos.json')) {
+  if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
@@ -62,7 +61,7 @@ self.addEventListener('fetch', (event) => {
             return networkResponse;
           });
         })
-        .catch(() => caches.match(event.request.mode === 'navigate' ? './index.html' : event.request))
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }
