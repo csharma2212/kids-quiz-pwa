@@ -128,6 +128,21 @@
       color: var(--primary-color);
     }
 
+    .question-type-badge {
+      position: absolute;
+      top: clamp(10px, 1.8vh, 18px);
+      left: clamp(12px, 2vw, 22px);
+      background: #edf2f7;
+      color: #4a5568;
+      border: 1px solid #cbd5e0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: clamp(0.68rem, 1.5vmin, 0.82rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
     .question-prompt {
       font-size: clamp(1.2rem, 3.6vmin, 2.1rem);
       font-weight: 800;
@@ -492,6 +507,7 @@
     </header>
 
     <main id="game-card">
+      <div class="question-type-badge" id="q-type" style="display: none;">Type</div>
       <div class="category-tag" id="q-category">Topic</div>
       <div class="question-prompt" id="q-prompt">Ready for Adventure?</div>
 
@@ -710,6 +726,7 @@
     const zone = document.getElementById('interactive-zone');
     const promptEl = document.getElementById('q-prompt');
     const categoryEl = document.getElementById('q-category');
+    const typeEl = document.getElementById('q-type');
     const counterEl = document.getElementById('q-counter');
     const progressFill = document.getElementById('progress-fill');
     const scoreBadge = document.getElementById('score-badge');
@@ -799,6 +816,8 @@
       updateHeader();
       prepareNextVideos();
       const q = questionList[currentIndex];
+      typeEl.textContent = 'Type: ' + q.type;
+      typeEl.style.display = 'inline-block';
       categoryEl.textContent = q.category;
       promptEl.textContent = q.prompt;
       hintRow.style.display = 'flex';
@@ -1042,6 +1061,7 @@
       saveBatchState();
 
       progressFill.style.width = '100%';
+      typeEl.style.display = 'none';
       hintRow.style.display = 'none';
       categoryEl.textContent = 'CHAMPION!';
       promptEl.textContent = `🎉 Adventure Complete! 🎉`;
