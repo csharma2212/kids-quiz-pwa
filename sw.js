@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kids-quiz-v7';
+const CACHE_NAME = 'kids-quiz-v8';
 const VIDEO_CACHE = 'kids-quiz-videos-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -30,6 +30,10 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.url.startsWith('https://api.github.com/')) {
+    return;
+  }
+
   if (event.request.url.includes('/correct/') || event.request.url.includes('/incorrect/')) {
     if (event.request.headers.has('range')) {
       event.respondWith(fetch(event.request));
